@@ -1,4 +1,4 @@
-"""Command-line entry point for checking OpenRouter and transcribing one page."""
+"""Command-line entry point for checking Gemini and transcribing one page."""
 import argparse
 import json
 import sys
@@ -11,7 +11,7 @@ else:
 
 
 def _report_time(seconds):
-    print(f"OpenRouter round trip: {seconds:.3f} s", file=sys.stderr)
+    print(f"Gemini round trip: {seconds:.3f} s", file=sys.stderr)
 
 
 def main(argv=None):
@@ -20,34 +20,24 @@ def main(argv=None):
     mode.add_argument("--check-model", action="store_true", help="fetch model metadata only")
     mode.add_argument("image", nargs="?", type=Path, help="JPEG, PNG or WebP image")
     command.add_argument("--free-tier-confirmed", action="store_true",
-                         help="confirm sending this image to the configured free model")
+                         help="confirm you checked the key's project is on the Free tier")
     args = command.parse_args(argv)
     if args.check_model:
         try:
-            model_id = parser._model_id()
-            catalog = parser._request(on_elapsed=_report_time)
-            entries = catalog.get("data") if isinstance(catalog, dict) else None
-            if not isinstance(entries, list):
-                raise ValueError("Invalid OpenRouter model catalog.")
-            for model in entries:
-                if not isinstance(model, dict) or model.get("id") != model_id:
-                    continue
-                architecture = model.get("architecture") or {}
-                if "image" not in architecture.get("input_modalities", []):
-                    raise ValueError(f"{model_id} does not advertise image input.")
-                if "structured_outputs" not in model.get("supported_parameters", []):
-                    raise ValueError(f"{model_id} does not advertise structured outputs.")
-                break
-            else:
-                raise ValueError(f"{model_id} is unavailable in this key's model catalog.")
-            print(f"Listed: {model_id} (supports images and structured outputs).")
+            model = parser._request(on_elapsed=_report_time)
+            if not isinstance(model, dict) or not isinstance(model.get("name"), str):
+                raise ValueError("Invalid Gemini model metadata.")
+            methods = model.get("supportedGenerationMethods")
+            if not isinstance(methods, list) or "generateContent" not in methods:
+                raise ValueError(f"{model['name']} does not advertise generateContent.")
+            print(f"Accessible: {model['name']} (supports generateContent).")
             return 0
         except ValueError as exc:
             print(str(exc), file=sys.stderr)
             return 1
 
     if not args.free_tier_confirmed:
-        result = parser._failure("Pass --free-tier-confirmed to send the image to the configured free model.")
+        result = parser._failure("Confirm the key's project is Free in AI Studio, then pass --free-tier-confirmed.")
     else:
         try:
             with args.image.open("rb") as stream:

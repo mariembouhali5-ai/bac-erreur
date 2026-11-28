@@ -2,7 +2,6 @@
 import base64
 import json
 import os
-import re
 from http.client import HTTPException
 from time import perf_counter
 from urllib.error import HTTPError
@@ -13,15 +12,14 @@ if __package__:
 else:
     from prompts import TRANSCRIPTION_PROMPT
 
-_DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+_DEFAULT_MODEL = "gemini-3.6-flash"
+_FREE_QUOTA_MODELS = {_DEFAULT_MODEL, "gemini-3.5-flash-lite"}
 _MAX_BYTES = 10 * 1024 * 1024
 _SCHEMA = {
     "type": "object",
-    "additionalProperties": False,
     "properties": {
         "steps": {"type": "array", "items": {
             "type": "object",
-            "additionalProperties": False,
             "properties": {"id": {"type": "integer"}, "latex": {"type": "string"}},
             "required": ["id", "latex"],
         }},
@@ -68,16 +66,16 @@ def _validate(result):
 
 
 def _decode(response):
-    if "error" in response:
-        return _failure(_api_error(response["error"]["code"]))
-    choice = response["choices"][0]
-    if choice["finish_reason"] != "stop":
-        return _failure("OpenRouter did not complete the transcription. Retry or use typed input.")
-    return _validate(json.loads(choice["message"]["content"]))
+    candidate = response["candidates"][0]
+    if candidate["finishReason"] != "STOP":
+        return _failure("Gemini did not complete the transcription. Retry or use typed input.")
+    parts = candidate["content"]["parts"]
+    output = "".join(part["text"] for part in parts if not part.get("thought"))
+    return _validate(json.loads(output))
 
 
 def parse_image(image_bytes: bytes, mime_type: str) -> dict:
-    """Send one PNG, JPEG or WebP to OpenRouter. Failures return empty steps and a warning."""
+    """Send one PNG, JPEG or WebP to Gemini. Failures return empty steps and a warning."""
     return _parse_image(image_bytes, mime_type)
 
 
@@ -96,19 +94,12 @@ def _parse_image(image_bytes, mime_type, on_elapsed=None):
     if os.environ.get("MOCK", "").strip() == "1":
         return _failure("Image transcription is disabled in mock mode. Use typed input.")
 
-    encoded = base64.b64encode(image_bytes).decode("ascii")
     payload = {
-        "messages": [
-            {"role": "system", "content": TRANSCRIPTION_PROMPT},
-            {"role": "user", "content": [
-                {"type": "text", "text": "Transcribe this page in reading order."},
-                {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{encoded}"}},
-            ]},
-        ],
-        "response_format": {"type": "json_schema", "json_schema": {
-            "name": "transcription", "strict": True, "schema": _SCHEMA,
-        }},
-        "provider": {"require_parameters": True, "max_price": {"prompt": 0, "completion": 0}},
+        "systemInstruction": {"parts": [{"text": TRANSCRIPTION_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"inlineData": {
+            "mimeType": mime_type, "data": base64.b64encode(image_bytes).decode("ascii"),
+        }}]}],
+        "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": _SCHEMA},
     }
     try:
         response = _request(payload, on_elapsed)
@@ -117,21 +108,23 @@ def _parse_image(image_bytes, mime_type, on_elapsed=None):
     try:
         return _decode(response)
     except (ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):
-        return _failure("Invalid OpenRouter response. Retry or use typed input.")
+        return _failure("Invalid Gemini response. Retry or use typed input.")
 
 
 def _request(payload=None, on_elapsed=None):
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    model = _model_id()
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    model = os.environ.get("GEMINI_MODEL", _DEFAULT_MODEL).strip()
     if not key or not key.isascii() or any(ord(c) < 33 or ord(c) == 127 for c in key):
-        raise ValueError("Configure OPENROUTER_API_KEY to access OpenRouter.")
-    url = "https://openrouter.ai/api/v1/models/user"
-    headers = {"Authorization": f"Bearer {key}"}
+        raise ValueError("Configure GEMINI_API_KEY to access Gemini.")
+    if model not in _FREE_QUOTA_MODELS:
+        raise ValueError("Set GEMINI_MODEL to gemini-3.6-flash or gemini-3.5-flash-lite.")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}"
+    headers = {"x-goog-api-key": key}
     data = None
     if payload is not None:
-        url = "https://openrouter.ai/api/v1/chat/completions"
+        url += ":generateContent"
         headers["Content-Type"] = "application/json"
-        data = json.dumps({**payload, "model": model}).encode()
+        data = json.dumps(payload).encode()
     request = Request(url, data=data, headers=headers)
     start = perf_counter()
     try:
@@ -139,33 +132,21 @@ def _request(payload=None, on_elapsed=None):
             raw = response.read()
     except HTTPError as exc:
         exc.close()
-        raise ValueError(_api_error(exc.code)) from exc
+        messages = {
+            400: "Gemini rejected the request. Check the API key, model and input.",
+            401: "Gemini denied access. Check the API key.",
+            403: "Gemini denied access. Check the key and model permissions.",
+            404: f"Model {model} is unavailable for this key or API version. Check GEMINI_MODEL.",
+            429: "Gemini rate limit or quota reached. Retry later or check the project's quota.",
+            503: f"Model {model} is temporarily unavailable. Retry later.",
+        }
+        raise ValueError(messages.get(exc.code, f"Gemini request failed (HTTP {exc.code}).")) from exc
     except (OSError, HTTPException) as exc:
-        raise ValueError("Could not reach OpenRouter or the connection timed out. Retry later.") from exc
+        raise ValueError("Could not reach Gemini or the connection timed out. Retry later.") from exc
     finally:
         if on_elapsed is not None:
             on_elapsed(perf_counter() - start)
     try:
         return json.loads(raw)
     except (ValueError, RecursionError) as exc:
-        raise ValueError("Invalid OpenRouter response. Retry or use typed input.") from exc
-
-
-def _model_id():
-    model = os.environ.get("VISION_MODEL", "").strip() or _DEFAULT_MODEL
-    if not re.fullmatch(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+:free", model):
-        raise ValueError("VISION_MODEL must be a free vision model ID ending in :free.")
-    return model
-
-
-def _api_error(code):
-    return {
-        400: "OpenRouter rejected the request. Check the model and image.",
-        401: "OpenRouter denied access. Check OPENROUTER_API_KEY.",
-        402: "OpenRouter denied the request due to an account or credit limit.",
-        403: "OpenRouter denied access. Check the key and model permissions.",
-        404: "The model or a compatible free endpoint is unavailable. Check VISION_MODEL.",
-        429: "OpenRouter rate limit or quota reached. Retry later or use typed input.",
-        502: "The model provider is temporarily unavailable. Retry later.",
-        503: "No model provider is available. Retry later.",
-    }.get(code, f"OpenRouter request failed (code {code}).")
+        raise ValueError("Invalid Gemini response. Retry or use typed input.") from exc

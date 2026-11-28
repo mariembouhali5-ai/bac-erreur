@@ -19,11 +19,11 @@ PNG = base64.b64decode(
 WRONG = "(x+2)^2=x^2+4"
 
 
-def envelope(content, finish="stop"):
-    return {"choices": [{"finish_reason": finish, "message": {"content": content}}]}
+def envelope(content, finish="STOP"):
+    return {"candidates": [{"finishReason": finish, "content": {"parts": [{"text": content}]}}]}
 
 
-@patch.dict(os.environ, {"MOCK": "0", "OPENROUTER_API_KEY": "mock-key", "VISION_MODEL": "vendor/test-model:free"})
+@patch.dict(os.environ, {"MOCK": "0", "GEMINI_API_KEY": "mock-key", "GEMINI_MODEL": "gemini-3.5-flash-lite"})
 class ParserTests(unittest.TestCase):
     def test_image_preserves_mistakes_and_unreadable_spans(self):
         expected = {"steps": [{"id": 1, "latex": WRONG},
@@ -33,27 +33,30 @@ class ParserTests(unittest.TestCase):
         with patch.object(parser, "urlopen", return_value=io.BytesIO(json.dumps(response).encode())) as send:
             self.assertEqual(parser.parse_image(PNG, "image/png"), expected)
         request = send.call_args.args[0]
-        self.assertEqual(request.full_url, "https://openrouter.ai/api/v1/chat/completions")
-        payload = json.loads(request.data)
-        self.assertEqual(payload["model"], "vendor/test-model:free")
-        self.assertEqual(payload["provider"]["max_price"], {"prompt": 0, "completion": 0})
-        url = payload["messages"][1]["content"][1]["image_url"]["url"]
-        header, data = url.split(",")
-        self.assertEqual(base64.b64decode(data), PNG)
-        self.assertEqual(header, "data:image/png;base64")
+        self.assertTrue(request.full_url.endswith("/gemini-3.5-flash-lite:generateContent"))
+        image = json.loads(request.data)["contents"][0]["parts"][0]["inlineData"]
+        self.assertEqual(base64.b64decode(image["data"]), PNG)
+        self.assertEqual(image["mimeType"], "image/png")
 
     def test_repository_mock_mode_stays_offline(self):
         with patch.dict(os.environ, {"MOCK": "1"}), patch.object(parser, "urlopen") as send:
             self.assertEqual(parser.parse_image(PNG, "image/png")["steps"], [])
             send.assert_not_called()
 
-    def test_paid_model_rejected_before_upload(self):
-        with patch.dict(os.environ, {"VISION_MODEL": "vendor/test-model"}), patch.object(parser, "urlopen") as send:
+    def test_unapproved_model_rejected_before_upload(self):
+        with patch.dict(os.environ, {"GEMINI_MODEL": "another-model"}), patch.object(parser, "urlopen") as send:
             result = parser.parse_image(PNG, "image/png")
             self.assertEqual(result["steps"], [])
-            self.assertIn(":free", result["warnings"][0])
+            self.assertIn("GEMINI_MODEL", result["warnings"][0])
             send.assert_not_called()
 
+    def test_default_model(self):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True):
+            with patch.object(parser, "urlopen", return_value=io.BytesIO(b"{}")) as send:
+                parser.parse_image(PNG, "image/png")
+        request = send.call_args.args[0]
+        self.assertEqual(request.full_url, "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent")
+        self.assertEqual(request.get_header("X-goog-api-key"), "test-key")
 
     def test_bad_responses_never_reach_analysis(self):
         for response in [
@@ -61,7 +64,7 @@ class ParserTests(unittest.TestCase):
             json.dumps(envelope('{"steps":[],"warnings":"oops"}')).encode(),
             json.dumps(envelope('{"steps":[{"id":true,"latex":"x"}],"warnings":[]}')).encode(),
             json.dumps(envelope('{"steps":[{"id":2,"latex":"x"}],"warnings":[]}')).encode(),
-            json.dumps(envelope('{"steps":[],"warnings":[]}', "length")).encode(),
+            json.dumps(envelope('{"steps":[],"warnings":[]}', "MAX_TOKENS")).encode(),
         ]:
             with self.subTest(response=response), patch.object(parser, "urlopen", return_value=io.BytesIO(response)):
                 result = parser.parse_image(PNG, "image/png")
@@ -85,8 +88,7 @@ class ParserTests(unittest.TestCase):
             send.assert_not_called()
 
     def test_cli_metadata_uses_only_get_and_reports_time(self):
-        response = {"data": [{"id": "vendor/test-model:free", "architecture": {"input_modalities": ["image"]},
-                              "supported_parameters": ["structured_outputs"]}]}
+        response = {"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent"]}
         out, err = io.StringIO(), io.StringIO()
         with patch.object(parser, "urlopen", return_value=io.BytesIO(json.dumps(response).encode())) as send:
             with redirect_stdout(out), redirect_stderr(err):
@@ -95,8 +97,8 @@ class ParserTests(unittest.TestCase):
         request = send.call_args.args[0]
         self.assertEqual(request.get_method(), "GET")
         self.assertIsNone(request.data)
-        self.assertTrue(request.full_url.endswith("/models/user"))
-        self.assertIn("vendor/test-model:free", out.getvalue())
+        self.assertTrue(request.full_url.endswith("/models/gemini-3.5-flash-lite"))
+        self.assertIn("models/gemini-3.5-flash-lite", out.getvalue())
         self.assertIn("round trip", err.getvalue())
 
     def test_cli_image_json_is_separate_from_diagnostics(self):
