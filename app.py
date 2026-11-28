@@ -1,12 +1,14 @@
 import base64
+import hashlib
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-import llm
+import llm  # loads .env first, so solution_parser sees the same environment
 import prompts
+from solution_parser import parse_image
 
 ROOT = Path(__file__).parent
 CHAPTERS = {"limits_derivatives": "Limites et dérivées"}
@@ -92,24 +94,36 @@ def analyze(body: AnalyzeIn):
 
 @app.post("/api/transcribe")
 def transcribe(body: TranscribeIn):
-    if not body.image.startswith("data:image/"):
-        raise HTTPException(400, "Image invalide.")
+    # Transcription itself is the teammate's solution_parser; this route only adds
+    # mock mode, the shared request budget and the disk cache around it.
     try:
-        base64.b64decode(body.image.split(",", 1)[1], validate=True)
+        header, b64 = body.image.split(",", 1)
+        mime = header.removeprefix("data:").removesuffix(";base64")
+        image_bytes = base64.b64decode(b64, validate=True)
     except Exception:
+        raise HTTPException(400, "Image invalide.")
+    if not mime.startswith("image/"):
         raise HTTPException(400, "Image invalide.")
     if llm.is_mock():
         return {"text": MOCK_TRANSCRIPTS.get(body.kind, MOCK_TRANSCRIPTS["solution"]),
-                "calls_today": llm.calls_today()}
+                "warnings": [], "calls_today": llm.calls_today()}
     vm = llm.vision_model()
     if not vm:
         raise HTTPException(400, "Transcription désactivée (VISION_MODEL vide dans .env).")
-    messages = [{"role": "user", "content": [
-        {"type": "text", "text": prompts.TRANSCRIBE},
-        {"type": "image_url", "image_url": {"url": body.image}},
-    ]}]
-    try:
-        res = llm.chat(messages, model_id=vm)
-    except llm.LLMError as e:
-        raise HTTPException(502, str(e))
-    return {"text": res["text"], "calls_today": llm.calls_today()}
+    if not vm.endswith(":free"):  # solution_parser refuses other models; don't spend a call
+        raise HTTPException(400, "VISION_MODEL doit être un modèle gratuit (se terminant par :free).")
+
+    cache_payload = {"parser": "solution_parser", "image_sha256": hashlib.sha256(image_bytes).hexdigest()}
+    result = llm.cache_get(vm, cache_payload)
+    if result is None:
+        try:
+            llm.reserve_call()
+        except llm.LLMError as e:
+            raise HTTPException(429, str(e))
+        result = parse_image(image_bytes, mime)
+        if result["steps"]:  # cache successful transcriptions only
+            llm.cache_put(vm, cache_payload, result)
+    if not result["steps"]:
+        raise HTTPException(502, "Lecture de la photo impossible : " + " ".join(result["warnings"]))
+    return {"text": "\n".join(s["latex"] for s in result["steps"]),
+            "warnings": result["warnings"], "calls_today": llm.calls_today()}

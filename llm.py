@@ -62,6 +62,29 @@ def is_cached(model_id: str, messages: list) -> bool:
     return (CACHE_DIR / f"{_key(model_id, messages)}.json").exists()
 
 
+def cache_get(model_id: str, payload) -> dict | None:
+    path = CACHE_DIR / f"{_key(model_id, payload)}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def cache_put(model_id: str, payload, value: dict):
+    CACHE_DIR.mkdir(exist_ok=True)
+    (CACHE_DIR / f"{_key(model_id, payload)}.json").write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+
+
+def reserve_call():
+    """Check the daily/minute budget and count one real call. Used by every real request,
+    including the teammate's solution_parser. Failed calls may count too, so count before sending."""
+    if calls_today() >= DAILY_LIMIT:
+        raise LLMError(f"Limite quotidienne atteinte ({DAILY_LIMIT} appels). Réessaie demain.")
+    now = time.time()
+    _recent_calls[:] = [t for t in _recent_calls if now - t < 60]
+    if len(_recent_calls) >= MINUTE_LIMIT:
+        raise LLMError("Trop d'appels cette minute. Attends un peu avant de réessayer.")
+    _recent_calls.append(now)
+    _increment()
+
+
 # ---------- mock ----------
 def _mock(messages: list) -> str:
     has_system = any(m["role"] == "system" for m in messages)
@@ -97,15 +120,7 @@ def chat(messages: list, model_id: str | None = None) -> dict:
     if path.exists():
         return {"text": json.loads(path.read_text(encoding="utf-8"))["text"], "cached": True, "mock": False}
 
-    if calls_today() >= DAILY_LIMIT:
-        raise LLMError(f"Limite quotidienne atteinte ({DAILY_LIMIT} appels). Réessaie demain.")
-    now = time.time()
-    _recent_calls[:] = [t for t in _recent_calls if now - t < 60]
-    if len(_recent_calls) >= MINUTE_LIMIT:
-        raise LLMError("Trop d'appels cette minute. Attends un peu avant de réessayer.")
-
-    _recent_calls.append(now)
-    _increment()  # failed calls may count too
+    reserve_call()
     try:
         r = httpx.post(
             API_URL,

@@ -16,9 +16,6 @@ Trouve la PREMIÈRE ligne mathématiquement fausse.
 Réponds uniquement avec ce JSON :
 {{"verifications":[{{"ligne":1,"correcte":true,"raison":"..."}}],"verdict":"erreur"|"aucune_erreur"|"incertain","ligne_erreur":3|null,"explication":"...","indice":"...","avertissement":"..."|null}}"""
 
-TRANSCRIBE = "Transcris exactement ce qui est écrit, ligne par ligne. Ne corrige jamais une erreur, même évidente. Écris [illisible] si tu ne peux pas lire."
-
-
 def split_lines(solution: str) -> list[str]:
     return [l.strip() for l in solution.splitlines() if l.strip()]
 

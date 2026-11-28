@@ -74,6 +74,7 @@
 <!-- STEP 2: review -->
 <section id="step2" hidden>
   <div class="warn">Vérifie que le texte correspond exactement à ta feuille, et corrige-le si besoin. Garde tes erreurs : on doit les trouver !</div>
+  <div id="readWarn" class="warn" hidden></div>
   <label for="exercise">Énoncé</label>
   <div class="review"><textarea id="exercise"></textarea><img id="imgEx" alt="Photo de l'énoncé" hidden></div>
   <label for="solution">Ta solution (une étape par ligne)</label>
@@ -195,12 +196,16 @@ $("readBtn").onclick = async () => {
   ]);
   $("readBtn").disabled = false; $("readBtn").textContent = "Lire mes photos";
   try { setCounter((await api("/api/status")).calls_today); } catch {}
-  const errs = [];
-  if (ex.status === "fulfilled") $("exercise").value = ex.value.text; else errs.push("Énoncé : " + ex.reason.message);
-  if (sol.status === "fulfilled") $("solution").value = sol.value.text; else errs.push("Solution : " + sol.reason.message);
+  const errs = [], warns = [];
+  if (ex.status === "fulfilled") { $("exercise").value = ex.value.text; warns.push(...(ex.value.warnings || []).map(w => "Énoncé : " + w)); }
+  else errs.push("Énoncé : " + ex.reason.message);
+  if (sol.status === "fulfilled") { $("solution").value = sol.value.text; warns.push(...(sol.value.warnings || []).map(w => "Solution : " + w)); }
+  else errs.push("Solution : " + sol.reason.message);
   if (errs.length === 2) return showError(errs.join(" — "));
   showReviewImages();
   goStep(2);  // never analyze automatically: the student checks first
+  $("readWarn").textContent = warns.length ? "Points à vérifier : " + warns.join(" | ") : "";
+  $("readWarn").hidden = !warns.length;
   if (errs.length) showError(errs[0] + " Tape ce texte à la main.");
 };
 
@@ -209,7 +214,7 @@ $("exampleBtn").onclick = () => {
   $("exercise").value = ex.exercise; $("solution").value = ex.solution;
   showError(""); showReviewImages(); goStep(2);
 };
-$("manualBtn").onclick = () => { showError(""); showReviewImages(); goStep(2); };
+$("manualBtn").onclick = () => { showError(""); $("readWarn").hidden = true; showReviewImages(); goStep(2); };
 $("backBtn").onclick = () => { showError(""); goStep(1); };
 
 // ---------- step 2 -> 3: analysis ----------
@@ -253,7 +258,7 @@ $("go").onclick = async () => {
   showError("");
   const body = { chapter: $("chapter").value, exercise: $("exercise").value, solution: $("solution").value };
   if (!body.exercise.trim() || !body.solution.trim()) return showError("L'énoncé et la solution doivent être remplis.");
-  if (/\[illisible\]/i.test(body.exercise + body.solution)) return showError("Remplace d'abord les passages [illisible] par le bon texte.");
+  if (/\[(illisible|unreadable)\]/i.test(body.exercise + body.solution)) return showError("Remplace d'abord les passages [unreadable] / [illisible] par le bon texte.");
   const compare = $("compare").checked;
   $("go").disabled = true; $("go").textContent = "Analyse en cours…";
   const jobs = [api("/api/analyze", { ...body, mode: "tool" })];
