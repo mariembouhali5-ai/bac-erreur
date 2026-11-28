@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où est mon erreur ? — Bac math</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; max-width: 1100px; margin-inline: auto; color: #1b1b1f; background: #f6f6f8; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  .sub { color: #666; margin: 0 0 16px; font-size: .9rem; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  textarea, select { width: 100%; font: inherit; padding: 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+  textarea { min-height: 90px; }
+  #solution { min-height: 200px; font-family: ui-monospace, monospace; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+  button.primary { background: #2851c7; color: #fff; border-color: #2851c7; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .badge { font-size: .8rem; padding: 3px 8px; border-radius: 99px; background: #e5e7ef; }
+  .badge.mock { background: #ffe9b3; }
+  .error { background: #fde2e2; color: #8a1111; padding: 10px; border-radius: 8px; margin-top: 12px; }
+  #results { display: grid; gap: 16px; margin-top: 16px; }
+  #results.two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { #results.two { grid-template-columns: 1fr; } }
+  .card { background: #fff; border-radius: 10px; padding: 14px; border: 1px solid #e1e1e6; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  ol.lines { list-style: none; padding: 0; margin: 0 0 12px; font-family: ui-monospace, monospace; font-size: .92rem; }
+  ol.lines li { padding: 4px 8px; border-radius: 6px; white-space: pre-wrap; }
+  ol.lines li.bad { background: #ffd6d6; outline: 2px solid #d33; }
+  .num { color: #888; margin-right: 8px; }
+  .warn { background: #fff4d6; padding: 8px; border-radius: 6px; margin: 8px 0; }
+  .ok { background: #dcf5e3; padding: 8px; border-radius: 6px; margin: 8px 0; }
+  details { margin-top: 10px; } summary { cursor: pointer; font-weight: 600; color: #2851c7; }
+  .baseline-text { white-space: pre-wrap; font-size: .92rem; }
+  .muted { color: #777; font-size: .8rem; }
+</style>
+</head>
+<body>
+<h1>Où est mon erreur ?</h1>
+<p class="sub">Colle ta solution : on trouve ta première erreur et on te donne un indice, sans te donner la réponse.
+  <span id="mode" class="badge"></span> <span id="counter" class="badge"></span></p>
+
+<label for="chapter">Chapitre</label>
+<select id="chapter"></select>
+
+<label for="exercise">Énoncé de l'exercice</label>
+<textarea id="exercise" placeholder="Ex : Calculer la limite de ... quand x tend vers ..."></textarea>
+
+<label for="solution">Ta solution (une étape par ligne)</label>
+<textarea id="solution" placeholder="Une étape par ligne"></textarea>
+
+<div class="row">
+  <button id="photoBtn" hidden>📷 Photo de ma copie</button>
+  <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+  <button id="exampleBtn">Charger un exemple</button>
+</div>
+<div class="row">
+  <label style="margin:0;font-weight:400"><input type="checkbox" id="compare"> Comparer avec un chatbot classique</label>
+</div>
+<div class="row">
+  <button id="go" class="primary">Trouver mon erreur</button>
+</div>
+
+<div id="err" class="error" hidden></div>
+<div id="results"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const EXAMPLES = [
+  { exercise: "Calculer la limite de f(x) = (x² - 4)/(x - 2) quand x tend vers 2.",
+    solution: "Pour x ≠ 2, x² - 4 = (x - 2)(x + 2)\ndonc f(x) = (x - 2)(x + 2)/(x - 2)\ndonc f(x) = x - 2\ndonc lim f(x) quand x tend vers 2 = 2 - 2 = 0" },
+  { exercise: "Soit f(x) = x³ - 3x + 1. Calculer f'(x) puis f'(2).",
+    solution: "f est dérivable sur R car c'est une fonction polynôme.\nf'(x) = 3x² - 3x\nf'(2) = 3×4 - 3×2\nf'(2) = 6" },
+];
+let exIdx = 0;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function showError(msg) { $("err").textContent = msg; $("err").hidden = !msg; }
+function setCounter(n, limit) { $("counter").textContent = `Appels réels aujourd'hui : ${n}${limit ? " / " + limit : ""}`; }
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  let data = null;
+  try { data = await r.json(); } catch {}
+  if (!r.ok) throw new Error((data && data.detail && (typeof data.detail === "string" ? data.detail : "Requête invalide.")) || `Erreur serveur (${r.status}).`);
+  return data;
+}
+
+let LIMIT = 50;
+async function init() {
+  try {
+    const [chs, st] = await Promise.all([api("/api/chapters"), api("/api/status")]);
+    for (const c of chs) { const o = el("option", null, c.name); o.value = c.id; $("chapter").appendChild(o); }
+    LIMIT = st.limit;
+    setCounter(st.calls_today, st.limit);
+    $("mode").textContent = st.mock ? "MODE TEST (MOCK)" : "Mode réel";
+    if (st.mock) $("mode").classList.add("mock");
+    $("photoBtn").hidden = !st.vision;
+  } catch (e) { showError("Impossible de joindre le serveur : " + e.message); }
+}
+
+$("exampleBtn").onclick = () => {
+  const ex = EXAMPLES[exIdx++ % EXAMPLES.length];
+  $("exercise").value = ex.exercise; $("solution").value = ex.solution;
+};
+
+function toolCard(d) {
+  const c = el("div", "card");
+  c.appendChild(el("h2", null, "Notre correcteur"));
+  const ol = el("ol", "lines");
+  d.lines.forEach((t, i) => {
+    const li = el("li", i + 1 === d.ligne_erreur ? "bad" : "");
+    li.appendChild(el("span", "num", "L" + (i + 1)));
+    li.appendChild(document.createTextNode(t));
+    ol.appendChild(li);
+  });
+  c.appendChild(ol);
+  if (d.verdict === "aucune_erreur") c.appendChild(el("div", "ok", "Je ne trouve pas d'erreur dans ta solution."));
+  else if (d.verdict === "incertain") c.appendChild(el("div", "warn", "Je ne suis pas sûr : vérifie avec ton professeur."));
+  if (d.ligne_erreur) c.appendChild(el("p", null, `Première erreur : ligne L${d.ligne_erreur}`)).style.fontWeight = "600";
+  if (d.explication) c.appendChild(el("p", null, d.explication));
+  if (d.avertissement) c.appendChild(el("div", "warn", "⚠ " + d.avertissement));
+  if (d.indice) {
+    const det = el("details");
+    det.appendChild(el("summary", null, "Voir l'indice"));
+    det.appendChild(el("p", null, d.indice));
+    c.appendChild(det);
+  }
+  c.appendChild(el("p", "muted", d.mock ? "Réponse factice (mode test)" : d.cached ? "Réponse en cache (aucun appel)" : ""));
+  return c;
+}
+function baselineCard(d) {
+  const c = el("div", "card");
+  c.appendChild(el("h2", null, "Chatbot classique"));
+  c.appendChild(el("div", "baseline-text", d.text));
+  c.appendChild(el("p", "muted", d.mock ? "Réponse factice (mode test)" : d.cached ? "Réponse en cache (aucun appel)" : ""));
+  return c;
+}
+function errorCard(title, msg) {
+  const c = el("div", "card"); c.appendChild(el("h2", null, title)); c.appendChild(el("div", "error", msg)); return c;
+}
+
+$("go").onclick = async () => {
+  showError("");
+  const body = { chapter: $("chapter").value, exercise: $("exercise").value, solution: $("solution").value };
+  if (!body.exercise.trim() || !body.solution.trim()) return showError("Remplis l'énoncé et ta solution.");
+  const compare = $("compare").checked;
+  const res = $("results"); res.replaceChildren(); res.className = compare ? "two" : "";
+  $("go").disabled = true; $("go").textContent = "Analyse en cours…";
+  const jobs = [api("/api/analyze", { ...body, mode: "tool" })];
+  if (compare) jobs.push(api("/api/analyze", { ...body, mode: "baseline" }));
+  const out = await Promise.allSettled(jobs);
+  res.appendChild(out[0].status === "fulfilled" ? toolCard(out[0].value) : errorCard("Notre correcteur", out[0].reason.message));
+  if (compare) res.appendChild(out[1].status === "fulfilled" ? baselineCard(out[1].value) : errorCard("Chatbot classique", out[1].reason.message));
+  try { setCounter((await api("/api/status")).calls_today, LIMIT); } catch {}
+  $("go").disabled = false; $("go").textContent = "Trouver mon erreur";
+};
+
+$("photoBtn").onclick = () => $("photoInput").click();
+$("photoInput").onchange = () => {
+  const f = $("photoInput").files[0]; if (!f) return;
+  if (f.size > 8e6) return showError("Image trop lourde (max 8 Mo).");
+  const rd = new FileReader();
+  rd.onload = async () => {
+    showError(""); $("photoBtn").disabled = true; $("photoBtn").textContent = "Transcription…";
+    try {
+      const d = await api("/api/transcribe", { image: rd.result });
+      $("solution").value = d.text;  // student edits, then clicks the button themselves
+      setCounter(d.calls_today, LIMIT);
+      showError("");
+    } catch (e) { showError(e.message); }
+    $("photoBtn").disabled = false; $("photoBtn").textContent = "📷 Photo de ma copie";
+    $("photoInput").value = "";
+  };
+  rd.readAsDataURL(f);
+};
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Où est mon erreur ? (Bac math) — prototype
+
+A student pastes a math solution; the LLM finds the first wrong line, explains it and gives a hint (never the answer). One chapter: limits and derivatives.
+
+## Run
+```
+pip install fastapi uvicorn httpx python-dotenv
+cp .env.example .env      # MOCK=1 by default: no real API calls
+uvicorn app:app --reload
+```
+Open http://127.0.0.1:8000 (on a phone: `uvicorn app:app --host 0.0.0.0`, then use the PC's IP).
+
+## Real mode
+Set `OPENROUTER_API_KEY`, `MODEL` (and optionally `VISION_MODEL`) in `.env`, then `MOCK=0`.
+Budget: 50 requests/day, 20/min. Successful responses are cached in `.cache/`, real calls are counted in `usage.json`, and failed calls are never retried.
+
+## Evaluation
+`python eval.py [--limit N]` runs `tests/cases.json` in both modes, shows how many requests it will make, asks for confirmation, and writes `results.csv`. The `within_program` and `no_solution_leak` columns, and the baseline, are scored by hand.
+
+`chapters/limits_derivatives.md` is a DRAFT that has not been checked against the official program.
