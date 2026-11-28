@@ -23,6 +23,13 @@ class AnalyzeIn(BaseModel):
 
 class TranscribeIn(BaseModel):
     image: str  # data URL "data:image/...;base64,..."
+    kind: str = "solution"  # "exercise" | "solution"
+
+
+MOCK_TRANSCRIPTS = {
+    "exercise": "[MOCK] Calculer la limite de f(x) = (x² - 4)/(x - 2) quand x tend vers 2.",
+    "solution": "Pour x ≠ 2, x² - 4 = (x - 2)(x + 2)\ndonc f(x) = (x - 2)(x + 2)/(x - 2)\ndonc f(x) = x - 2\ndonc lim f(x) = 2 - 2 = 0",
+}
 
 
 def run_analysis(chapter: str, exercise: str, solution: str, mode: str) -> dict:
@@ -68,7 +75,7 @@ def chapters():
 @app.get("/api/status")
 def status():
     return {"calls_today": llm.calls_today(), "limit": llm.DAILY_LIMIT,
-            "mock": llm.is_mock(), "vision": bool(llm.vision_model())}
+            "mock": llm.is_mock(), "vision": llm.is_mock() or bool(llm.vision_model())}
 
 
 @app.post("/api/analyze")
@@ -85,9 +92,6 @@ def analyze(body: AnalyzeIn):
 
 @app.post("/api/transcribe")
 def transcribe(body: TranscribeIn):
-    vm = llm.vision_model()
-    if not vm:
-        raise HTTPException(400, "Transcription désactivée (VISION_MODEL vide).")
     if not body.image.startswith("data:image/"):
         raise HTTPException(400, "Image invalide.")
     try:
@@ -95,7 +99,11 @@ def transcribe(body: TranscribeIn):
     except Exception:
         raise HTTPException(400, "Image invalide.")
     if llm.is_mock():
-        return {"text": "[MOCK] f(x) = x² + 1\nf'(x) = 2x + 1", "calls_today": llm.calls_today()}
+        return {"text": MOCK_TRANSCRIPTS.get(body.kind, MOCK_TRANSCRIPTS["solution"]),
+                "calls_today": llm.calls_today()}
+    vm = llm.vision_model()
+    if not vm:
+        raise HTTPException(400, "Transcription désactivée (VISION_MODEL vide dans .env).")
     messages = [{"role": "user", "content": [
         {"type": "text", "text": prompts.TRANSCRIBE},
         {"type": "image_url", "image_url": {"url": body.image}},

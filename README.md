@@ -1,6 +1,8 @@
 # Où est mon erreur ? (Bac math) — prototype
 
-A student pastes a math solution; the LLM finds the first wrong line, explains it and gives a hint (never the answer). One chapter: limits and derivatives.
+Flow: 1) the student photographs the exercise and their solution, 2) checks and corrects both transcriptions next to the photos, 3) confirms, and only then the analysis runs. Typing by hand is also possible.
+
+A student submits a math solution; the LLM finds the first wrong line, explains it and gives a hint (never the answer). One chapter: limits and derivatives.
 
 ## Run
 ```

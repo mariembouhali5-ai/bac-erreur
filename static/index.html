@@ -6,25 +6,34 @@
 <title>Où est mon erreur ? — Bac math</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; max-width: 1100px; margin-inline: auto; color: #1b1b1f; background: #f6f6f8; }
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 16px; max-width: 1100px; color: #1b1b1f; background: #f6f6f8; }
   h1 { font-size: 1.4rem; margin: 0 0 4px; }
   .sub { color: #666; margin: 0 0 16px; font-size: .9rem; }
   label { display: block; font-weight: 600; margin: 12px 0 4px; }
   textarea, select { width: 100%; font: inherit; padding: 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
-  textarea { min-height: 90px; }
-  #solution { min-height: 200px; font-family: ui-monospace, monospace; }
+  textarea { min-height: 110px; }
+  #solution { min-height: 220px; font-family: ui-monospace, monospace; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
   button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
   button.primary { background: #2851c7; color: #fff; border-color: #2851c7; font-weight: 600; }
-  button:disabled { opacity: .5; cursor: wait; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .link { border: none; background: none; color: #2851c7; text-decoration: underline; padding: 4px 0; }
   .badge { font-size: .8rem; padding: 3px 8px; border-radius: 99px; background: #e5e7ef; }
   .badge.mock { background: #ffe9b3; }
   .error { background: #fde2e2; color: #8a1111; padding: 10px; border-radius: 8px; margin-top: 12px; }
-  #results { display: grid; gap: 16px; margin-top: 16px; }
-  #results.two { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 720px) { #results.two { grid-template-columns: 1fr; } }
+  .steps { display: flex; gap: 6px; margin-bottom: 14px; font-size: .85rem; }
+  .steps span { padding: 4px 10px; border-radius: 99px; background: #e5e7ef; color: #555; }
+  .steps span.on { background: #2851c7; color: #fff; }
   .card { background: #fff; border-radius: 10px; padding: 14px; border: 1px solid #e1e1e6; }
   .card h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pick { border: 2px dashed #b9c0d6; border-radius: 10px; padding: 14px; text-align: center; background: #fff; cursor: pointer; min-height: 150px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .pick img { max-width: 100%; max-height: 200px; object-fit: contain; border-radius: 6px; }
+  .review { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .review img { width: 100%; border-radius: 8px; border: 1px solid #ddd; }
+  @media (max-width: 720px) { .photos, .review, #results.two { grid-template-columns: 1fr; } }
+  #results { display: grid; gap: 16px; margin-top: 16px; }
+  #results.two { grid-template-columns: 1fr 1fr; }
   ol.lines { list-style: none; padding: 0; margin: 0 0 12px; font-family: ui-monospace, monospace; font-size: .92rem; }
   ol.lines li { padding: 4px 8px; border-radius: 6px; white-space: pre-wrap; }
   ol.lines li.bad { background: #ffd6d6; outline: 2px solid #d33; }
@@ -34,36 +43,60 @@
   details { margin-top: 10px; } summary { cursor: pointer; font-weight: 600; color: #2851c7; }
   .baseline-text { white-space: pre-wrap; font-size: .92rem; }
   .muted { color: #777; font-size: .8rem; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <h1>Où est mon erreur ?</h1>
-<p class="sub">Colle ta solution : on trouve ta première erreur et on te donne un indice, sans te donner la réponse.
+<p class="sub">Prends en photo l'énoncé et ta solution : on trouve ta première erreur et on te donne un indice, sans te donner la réponse.
   <span id="mode" class="badge"></span> <span id="counter" class="badge"></span></p>
 
-<label for="chapter">Chapitre</label>
-<select id="chapter"></select>
+<div class="steps"><span id="s1">1. Photos</span><span id="s2">2. Vérification</span><span id="s3">3. Résultat</span></div>
 
-<label for="exercise">Énoncé de l'exercice</label>
-<textarea id="exercise" placeholder="Ex : Calculer la limite de ... quand x tend vers ..."></textarea>
+<!-- STEP 1: photos -->
+<section id="step1">
+  <label for="chapter">Chapitre</label>
+  <select id="chapter"></select>
+  <div class="photos" style="margin-top:12px">
+    <div class="pick" id="pickEx"><strong>📷 Photo de l'énoncé</strong><span class="muted">Appuie pour choisir ou prendre une photo</span></div>
+    <div class="pick" id="pickSol"><strong>📷 Photo de ta solution</strong><span class="muted">Appuie pour choisir ou prendre une photo</span></div>
+  </div>
+  <input id="fileEx" type="file" accept="image/*" capture="environment" hidden>
+  <input id="fileSol" type="file" accept="image/*" capture="environment" hidden>
+  <p id="noVision" class="warn" hidden>La lecture des photos n'est pas configurée (VISION_MODEL vide). Utilise la saisie au clavier.</p>
+  <div class="row">
+    <button id="readBtn" class="primary" disabled>Lire mes photos</button>
+    <button id="exampleBtn">Charger un exemple</button>
+    <button id="manualBtn" class="link">Saisir au clavier</button>
+  </div>
+</section>
 
-<label for="solution">Ta solution (une étape par ligne)</label>
-<textarea id="solution" placeholder="Une étape par ligne"></textarea>
+<!-- STEP 2: review -->
+<section id="step2" hidden>
+  <div class="warn">Vérifie que le texte correspond exactement à ta feuille, et corrige-le si besoin. Garde tes erreurs : on doit les trouver !</div>
+  <label for="exercise">Énoncé</label>
+  <div class="review"><textarea id="exercise"></textarea><img id="imgEx" alt="Photo de l'énoncé" hidden></div>
+  <label for="solution">Ta solution (une étape par ligne)</label>
+  <div class="review"><textarea id="solution"></textarea><img id="imgSol" alt="Photo de la solution" hidden></div>
+  <div class="row">
+    <label style="margin:0;font-weight:400"><input type="checkbox" id="compare"> Comparer avec un chatbot classique</label>
+  </div>
+  <div class="row">
+    <button id="backBtn">← Reprendre les photos</button>
+    <button id="go" class="primary">C'est correct : trouver mon erreur</button>
+  </div>
+</section>
 
-<div class="row">
-  <button id="photoBtn" hidden>📷 Photo de ma copie</button>
-  <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
-  <button id="exampleBtn">Charger un exemple</button>
-</div>
-<div class="row">
-  <label style="margin:0;font-weight:400"><input type="checkbox" id="compare"> Comparer avec un chatbot classique</label>
-</div>
-<div class="row">
-  <button id="go" class="primary">Trouver mon erreur</button>
-</div>
+<!-- STEP 3: result -->
+<section id="step3" hidden>
+  <div id="results"></div>
+  <div class="row">
+    <button id="editBtn">← Modifier le texte</button>
+    <button id="restartBtn">Nouvel exercice</button>
+  </div>
+</section>
 
 <div id="err" class="error" hidden></div>
-<div id="results"></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -73,7 +106,8 @@ const EXAMPLES = [
   { exercise: "Soit f(x) = x³ - 3x + 1. Calculer f'(x) puis f'(2).",
     solution: "f est dérivable sur R car c'est une fonction polynôme.\nf'(x) = 3x² - 3x\nf'(2) = 3×4 - 3×2\nf'(2) = 6" },
 ];
-let exIdx = 0;
+let exIdx = 0, LIMIT = 50, VISION = false;
+const photos = { exercise: null, solution: null };  // resized data URLs
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -81,35 +115,104 @@ function el(tag, cls, text) {
   if (text != null) e.textContent = text;
   return e;
 }
-function showError(msg) { $("err").textContent = msg; $("err").hidden = !msg; }
-function setCounter(n, limit) { $("counter").textContent = `Appels réels aujourd'hui : ${n}${limit ? " / " + limit : ""}`; }
+function showError(msg) { $("err").textContent = msg || ""; $("err").hidden = !msg; }
+function setCounter(n) { $("counter").textContent = `Appels réels aujourd'hui : ${n} / ${LIMIT}`; }
+function goStep(n) {
+  [1, 2, 3].forEach(i => { $("step" + i).hidden = i !== n; $("s" + i).className = i === n ? "on" : ""; });
+  window.scrollTo(0, 0);
+}
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   let data = null;
   try { data = await r.json(); } catch {}
-  if (!r.ok) throw new Error((data && data.detail && (typeof data.detail === "string" ? data.detail : "Requête invalide.")) || `Erreur serveur (${r.status}).`);
+  if (!r.ok) throw new Error((data && typeof data.detail === "string" && data.detail) || `Erreur serveur (${r.status}).`);
   return data;
 }
 
-let LIMIT = 50;
 async function init() {
+  goStep(1);
   try {
     const [chs, st] = await Promise.all([api("/api/chapters"), api("/api/status")]);
     for (const c of chs) { const o = el("option", null, c.name); o.value = c.id; $("chapter").appendChild(o); }
-    LIMIT = st.limit;
-    setCounter(st.calls_today, st.limit);
+    LIMIT = st.limit; VISION = st.vision;
+    setCounter(st.calls_today);
     $("mode").textContent = st.mock ? "MODE TEST (MOCK)" : "Mode réel";
     if (st.mock) $("mode").classList.add("mock");
-    $("photoBtn").hidden = !st.vision;
+    $("noVision").hidden = VISION;
   } catch (e) { showError("Impossible de joindre le serveur : " + e.message); }
 }
+
+// ---------- step 1: photos ----------
+// Downscale to keep uploads small (and cheaper for the vision model).
+function resize(file, max = 1600) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => reject(new Error("Image illisible."));
+    img.src = URL.createObjectURL(file);
+  });
+}
+function setupPick(kind, pickId, fileId) {
+  $(pickId).onclick = () => $(fileId).click();
+  $(fileId).onchange = async () => {
+    const f = $(fileId).files[0]; if (!f) return;
+    try {
+      photos[kind] = await resize(f);
+      const box = $(pickId); box.replaceChildren();
+      const im = el("img"); im.src = photos[kind]; im.alt = "";
+      box.appendChild(im);
+      box.appendChild(el("span", "muted", "✓ Appuie pour changer"));
+      showError("");
+    } catch (e) { showError(e.message); }
+    $(fileId).value = "";
+    $("readBtn").disabled = !(photos.exercise && photos.solution && VISION);
+  };
+}
+setupPick("exercise", "pickEx", "fileEx");
+setupPick("solution", "pickSol", "fileSol");
+
+function showReviewImages() {
+  for (const [kind, id] of [["exercise", "imgEx"], ["solution", "imgSol"]]) {
+    $(id).hidden = !photos[kind];
+    if (photos[kind]) $(id).src = photos[kind];
+  }
+}
+
+$("readBtn").onclick = async () => {
+  showError("");
+  $("readBtn").disabled = true; $("readBtn").textContent = "Lecture en cours…";
+  const [ex, sol] = await Promise.allSettled([
+    api("/api/transcribe", { image: photos.exercise, kind: "exercise" }),
+    api("/api/transcribe", { image: photos.solution, kind: "solution" }),
+  ]);
+  $("readBtn").disabled = false; $("readBtn").textContent = "Lire mes photos";
+  try { setCounter((await api("/api/status")).calls_today); } catch {}
+  const errs = [];
+  if (ex.status === "fulfilled") $("exercise").value = ex.value.text; else errs.push("Énoncé : " + ex.reason.message);
+  if (sol.status === "fulfilled") $("solution").value = sol.value.text; else errs.push("Solution : " + sol.reason.message);
+  if (errs.length === 2) return showError(errs.join(" — "));
+  showReviewImages();
+  goStep(2);  // never analyze automatically: the student checks first
+  if (errs.length) showError(errs[0] + " Tape ce texte à la main.");
+};
 
 $("exampleBtn").onclick = () => {
   const ex = EXAMPLES[exIdx++ % EXAMPLES.length];
   $("exercise").value = ex.exercise; $("solution").value = ex.solution;
+  showError(""); showReviewImages(); goStep(2);
 };
+$("manualBtn").onclick = () => { showError(""); showReviewImages(); goStep(2); };
+$("backBtn").onclick = () => { showError(""); goStep(1); };
 
+// ---------- step 2 -> 3: analysis ----------
 function toolCard(d) {
   const c = el("div", "card");
   c.appendChild(el("h2", null, "Notre correcteur"));
@@ -149,36 +252,30 @@ function errorCard(title, msg) {
 $("go").onclick = async () => {
   showError("");
   const body = { chapter: $("chapter").value, exercise: $("exercise").value, solution: $("solution").value };
-  if (!body.exercise.trim() || !body.solution.trim()) return showError("Remplis l'énoncé et ta solution.");
+  if (!body.exercise.trim() || !body.solution.trim()) return showError("L'énoncé et la solution doivent être remplis.");
+  if (/\[illisible\]/i.test(body.exercise + body.solution)) return showError("Remplace d'abord les passages [illisible] par le bon texte.");
   const compare = $("compare").checked;
-  const res = $("results"); res.replaceChildren(); res.className = compare ? "two" : "";
   $("go").disabled = true; $("go").textContent = "Analyse en cours…";
   const jobs = [api("/api/analyze", { ...body, mode: "tool" })];
   if (compare) jobs.push(api("/api/analyze", { ...body, mode: "baseline" }));
   const out = await Promise.allSettled(jobs);
+  const res = $("results"); res.replaceChildren(); res.className = compare ? "two" : "";
   res.appendChild(out[0].status === "fulfilled" ? toolCard(out[0].value) : errorCard("Notre correcteur", out[0].reason.message));
   if (compare) res.appendChild(out[1].status === "fulfilled" ? baselineCard(out[1].value) : errorCard("Chatbot classique", out[1].reason.message));
-  try { setCounter((await api("/api/status")).calls_today, LIMIT); } catch {}
-  $("go").disabled = false; $("go").textContent = "Trouver mon erreur";
+  try { setCounter((await api("/api/status")).calls_today); } catch {}
+  $("go").disabled = false; $("go").textContent = "C'est correct : trouver mon erreur";
+  goStep(3);
 };
-
-$("photoBtn").onclick = () => $("photoInput").click();
-$("photoInput").onchange = () => {
-  const f = $("photoInput").files[0]; if (!f) return;
-  if (f.size > 8e6) return showError("Image trop lourde (max 8 Mo).");
-  const rd = new FileReader();
-  rd.onload = async () => {
-    showError(""); $("photoBtn").disabled = true; $("photoBtn").textContent = "Transcription…";
-    try {
-      const d = await api("/api/transcribe", { image: rd.result });
-      $("solution").value = d.text;  // student edits, then clicks the button themselves
-      setCounter(d.calls_today, LIMIT);
-      showError("");
-    } catch (e) { showError(e.message); }
-    $("photoBtn").disabled = false; $("photoBtn").textContent = "📷 Photo de ma copie";
-    $("photoInput").value = "";
-  };
-  rd.readAsDataURL(f);
+$("editBtn").onclick = () => { showError(""); goStep(2); };
+$("restartBtn").onclick = () => {
+  photos.exercise = photos.solution = null;
+  $("exercise").value = ""; $("solution").value = "";
+  for (const id of ["pickEx", "pickSol"]) {
+    const box = $(id); box.replaceChildren();
+    box.appendChild(el("strong", null, id === "pickEx" ? "📷 Photo de l'énoncé" : "📷 Photo de ta solution"));
+    box.appendChild(el("span", "muted", "Appuie pour choisir ou prendre une photo"));
+  }
+  $("readBtn").disabled = true; showError(""); goStep(1);
 };
 init();
 </script>
