@@ -1,0 +1,14 @@
+[
+  {
+    "id": "lim-factorisation",
+    "exercise": "Calculer la limite de f(x) = (x² - 4)/(x - 2) quand x tend vers 2.",
+    "solution": "Pour x ≠ 2, x² - 4 = (x - 2)(x + 2)\ndonc f(x) = (x - 2)(x + 2)/(x - 2)\ndonc f(x) = x - 2\ndonc lim f(x) quand x tend vers 2 = 2 - 2 = 0",
+    "error_line": 3
+  },
+  {
+    "id": "deriv-correcte",
+    "exercise": "Soit f(x) = x³ - 3x + 1. Calculer f'(x) puis f'(2).",
+    "solution": "f est dérivable sur R car c'est une fonction polynôme.\nf'(x) = 3x² - 3\nf'(2) = 3×4 - 3\nf'(2) = 9",
+    "error_line": null
+  }
+]
