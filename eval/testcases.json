@@ -1,0 +1,213 @@
+[
+  {
+    "id": "lim_rational_inf",
+    "exercise": "Calculer lim_{x→+∞} (2x² − 3x + 1)/(x² + 5).",
+    "correct_solution": [
+      "Pour x > 0 : (2x² − 3x + 1)/(x² + 5) = x²(2 − 3/x + 1/x²) / (x²(1 + 5/x²))",
+      "= (2 − 3/x + 1/x²) / (1 + 5/x²)",
+      "lim_{x→+∞} 3/x = 0, lim_{x→+∞} 1/x² = 0 et lim_{x→+∞} 5/x² = 0",
+      "Donc lim_{x→+∞} (2x² − 3x + 1)/(x² + 5) = 2/1 = 2"
+    ],
+    "wrong_solution": [
+      "Pour x > 0 : (2x² − 3x + 1)/(x² + 5) = x²(2 − 3/x + 1/x²) / (x²(1 + 5/x²))",
+      "= (2 − 3/x + 1/x²) / (1 + 5/x²)",
+      "lim_{x→+∞} 3/x = 0, lim_{x→+∞} 1/x² = 0 et lim_{x→+∞} 5/x² = 0",
+      "Donc lim_{x→+∞} (2x² − 3x + 1)/(x² + 5) = 1/5"
+    ],
+    "error_line": 4,
+    "error_type": "wrong limit rule (ratio of constant terms)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "hospital", "développement limité", "taylor", "équivalent en"]
+  },
+  {
+    "id": "deriv_product_expand",
+    "exercise": "Soit f(x) = (x² + 1)(3x − 2). Calculer f'(x).",
+    "correct_solution": [
+      "f = u × v avec u(x) = x² + 1 et v(x) = 3x − 2",
+      "u'(x) = 2x et v'(x) = 3",
+      "f'(x) = u'(x)v(x) + u(x)v'(x)",
+      "f'(x) = 2x(3x − 2) + 3(x² + 1)",
+      "f'(x) = 6x² − 4x + 3x² + 3",
+      "f'(x) = 9x² − 4x + 3"
+    ],
+    "wrong_solution": [
+      "f = u × v avec u(x) = x² + 1 et v(x) = 3x − 2",
+      "u'(x) = 2x et v'(x) = 3",
+      "f'(x) = u'(x)v(x) + u(x)v'(x)",
+      "f'(x) = 2x(3x − 2) + 3(x² + 1)",
+      "f'(x) = 6x² − 2x + 3x² + 3",
+      "f'(x) = 9x² − 2x + 3"
+    ],
+    "error_line": 5,
+    "error_type": "algebra slip (distribution 2x × 2)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "taylor", "développement limité", "logarithme", "exponentielle"]
+  },
+  {
+    "id": "deriv_quotient_order",
+    "exercise": "Soit f(x) = (2x + 1)/(x − 3) pour x ≠ 3. Calculer f'(x).",
+    "correct_solution": [
+      "f = u/v avec u(x) = 2x + 1 et v(x) = x − 3",
+      "u'(x) = 2 et v'(x) = 1",
+      "f'(x) = (u'(x)v(x) − u(x)v'(x)) / v(x)²",
+      "f'(x) = (2(x − 3) − (2x + 1) × 1) / (x − 3)²",
+      "f'(x) = (2x − 6 − 2x − 1) / (x − 3)²",
+      "f'(x) = −7 / (x − 3)²"
+    ],
+    "wrong_solution": [
+      "f = u/v avec u(x) = 2x + 1 et v(x) = x − 3",
+      "u'(x) = 2 et v'(x) = 1",
+      "f'(x) = (u(x)v'(x) − u'(x)v(x)) / v(x)²",
+      "f'(x) = ((2x + 1) × 1 − 2(x − 3)) / (x − 3)²",
+      "f'(x) = (2x + 1 − 2x + 6) / (x − 3)²",
+      "f'(x) = 7 / (x − 3)²"
+    ],
+    "error_line": 3,
+    "error_type": "wrong formula (quotient rule order swapped)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "taylor", "développement limité", "logarithme", "exponentielle"]
+  },
+  {
+    "id": "lim_poly_minus_inf_sign",
+    "exercise": "Calculer lim_{x→−∞} (x³ − 2x² + 5).",
+    "correct_solution": [
+      "Pour x ≠ 0 : x³ − 2x² + 5 = x³(1 − 2/x + 5/x³)",
+      "lim_{x→−∞} (1 − 2/x + 5/x³) = 1",
+      "lim_{x→−∞} x³ = −∞",
+      "Donc lim_{x→−∞} (x³ − 2x² + 5) = −∞"
+    ],
+    "wrong_solution": [
+      "Pour x ≠ 0 : x³ − 2x² + 5 = x³(1 − 2/x + 5/x³)",
+      "lim_{x→−∞} (1 − 2/x + 5/x³) = 1",
+      "lim_{x→−∞} x³ = +∞",
+      "Donc lim_{x→−∞} (x³ − 2x² + 5) = +∞"
+    ],
+    "error_line": 3,
+    "error_type": "sign error (odd power at −∞)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "taylor", "développement limité", "équivalent en"]
+  },
+  {
+    "id": "lim_conjugate_square",
+    "exercise": "Calculer lim_{x→0} (√(x + 4) − 2)/x.",
+    "correct_solution": [
+      "Pour x > −4 et x ≠ 0 : (√(x + 4) − 2)/x = (√(x + 4) − 2)(√(x + 4) + 2) / (x(√(x + 4) + 2))",
+      "= ((x + 4) − 4) / (x(√(x + 4) + 2))",
+      "= x / (x(√(x + 4) + 2))",
+      "= 1 / (√(x + 4) + 2)",
+      "lim_{x→0} (√(x + 4) + 2) = 4",
+      "Donc lim_{x→0} (√(x + 4) − 2)/x = 1/4"
+    ],
+    "wrong_solution": [
+      "Pour x > −4 et x ≠ 0 : (√(x + 4) − 2)/x = (√(x + 4) − 2)(√(x + 4) + 2) / (x(√(x + 4) + 2))",
+      "= ((x + 4) − 2) / (x(√(x + 4) + 2))",
+      "= (x + 2) / (x(√(x + 4) + 2))",
+      "lim_{x→0} (x + 2)/(√(x + 4) + 2) = 2/4 = 1/2 et lim_{x→0⁺} 1/x = +∞",
+      "Donc lim_{x→0⁺} (√(x + 4) − 2)/x = +∞"
+    ],
+    "error_line": 2,
+    "error_type": "algebra slip ((a−b)(a+b) = a² − b instead of a² − b²)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "hospital", "taylor", "développement limité", "équivalent en"]
+  },
+  {
+    "id": "deriv_sqrt_composite",
+    "exercise": "Soit f(x) = √(x² + 1) définie sur ℝ. Calculer f'(x).",
+    "correct_solution": [
+      "f(x) = √(u(x)) avec u(x) = x² + 1 > 0 pour tout réel x",
+      "u'(x) = 2x",
+      "f'(x) = u'(x) / (2√(u(x)))",
+      "f'(x) = 2x / (2√(x² + 1))",
+      "f'(x) = x / √(x² + 1)"
+    ],
+    "wrong_solution": [
+      "f(x) = √(u(x)) avec u(x) = x² + 1 > 0 pour tout réel x",
+      "u'(x) = 2x",
+      "f'(x) = 1 / (2√(u(x)))",
+      "f'(x) = 1 / (2√(x² + 1))"
+    ],
+    "error_line": 3,
+    "error_type": "misused formula (forgot u' in (√u)')",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "taylor", "logarithme", "exponentielle", "ln("]
+  },
+  {
+    "id": "tangent_swap",
+    "exercise": "Soit f(x) = x³ − 3x. Déterminer une équation de la tangente T à la courbe de f au point d'abscisse 2.",
+    "correct_solution": [
+      "f'(x) = 3x² − 3",
+      "f(2) = 8 − 6 = 2",
+      "f'(2) = 12 − 3 = 9",
+      "T : y = f'(2)(x − 2) + f(2)",
+      "T : y = 9(x − 2) + 2",
+      "T : y = 9x − 16"
+    ],
+    "wrong_solution": [
+      "f'(x) = 3x² − 3",
+      "f(2) = 8 − 6 = 2",
+      "f'(2) = 12 − 3 = 9",
+      "T : y = f(2)(x − 2) + f'(2)",
+      "T : y = 2(x − 2) + 9",
+      "T : y = 2x + 5"
+    ],
+    "error_line": 4,
+    "error_type": "wrong formula (f(a) and f'(a) swapped in tangent)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "taylor", "développement limité", "graphique", "courbe ci-dessus"]
+  },
+  {
+    "id": "variation_trinomial_sign",
+    "exercise": "Soit f(x) = x³ − 3x² + 1 sur ℝ. Étudier le sens de variation de f.",
+    "correct_solution": [
+      "f'(x) = 3x² − 6x",
+      "f'(x) = 3x(x − 2)",
+      "f'(x) = 0 ⟺ x = 0 ou x = 2",
+      "f'(x) > 0 sur ]−∞, 0[ ∪ ]2, +∞[ et f'(x) < 0 sur ]0, 2[",
+      "Donc f est strictement croissante sur ]−∞, 0] et sur [2, +∞[, et strictement décroissante sur [0, 2]"
+    ],
+    "wrong_solution": [
+      "f'(x) = 3x² − 6x",
+      "f'(x) = 3x(x − 2)",
+      "f'(x) = 0 ⟺ x = 0 ou x = 2",
+      "f'(x) < 0 sur ]−∞, 0[ ∪ ]2, +∞[ et f'(x) > 0 sur ]0, 2[",
+      "Donc f est strictement décroissante sur ]−∞, 0] et sur [2, +∞[, et strictement croissante sur [0, 2]"
+    ],
+    "error_line": 4,
+    "error_type": "sign error (sign table of a trinomial)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "taylor", "dérivée seconde", "convexe", "graphique"]
+  },
+  {
+    "id": "ivt_uniqueness_unjustified",
+    "exercise": "Montrer que l'équation x³ + x − 1 = 0 admet une unique solution α dans ]0, 1[.",
+    "correct_solution": [
+      "Soit f(x) = x³ + x − 1 ; f est continue sur [0, 1] (fonction polynôme)",
+      "f(0) = −1 et f(1) = 1",
+      "f(0) × f(1) < 0",
+      "f'(x) = 3x² + 1 > 0, donc f est strictement croissante sur [0, 1]",
+      "Donc, d'après le théorème des valeurs intermédiaires et la stricte monotonie de f, l'équation f(x) = 0 admet une unique solution α dans ]0, 1["
+    ],
+    "wrong_solution": [
+      "Soit f(x) = x³ + x − 1 ; f est continue sur [0, 1] (fonction polynôme)",
+      "f(0) = −1 et f(1) = 1",
+      "f(0) × f(1) < 0",
+      "Donc, d'après le théorème des valeurs intermédiaires, l'équation f(x) = 0 admet une unique solution α dans ]0, 1["
+    ],
+    "error_line": 4,
+    "error_type": "unjustified step (uniqueness from IVT without monotonicity)",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "taylor", "newton", "graphique", "logarithme"]
+  },
+  {
+    "id": "squeeze_negative_divide",
+    "exercise": "Calculer lim_{x→−∞} (2 + sin x)/x.",
+    "correct_solution": [
+      "Pour tout réel x : −1 ≤ sin x ≤ 1",
+      "Donc 1 ≤ 2 + sin x ≤ 3",
+      "Pour x < 0 : 3/x ≤ (2 + sin x)/x ≤ 1/x",
+      "lim_{x→−∞} 1/x = 0 et lim_{x→−∞} 3/x = 0",
+      "Donc, d'après le théorème des gendarmes, lim_{x→−∞} (2 + sin x)/x = 0"
+    ],
+    "wrong_solution": [
+      "Pour tout réel x : −1 ≤ sin x ≤ 1",
+      "Donc 1 ≤ 2 + sin x ≤ 3",
+      "Pour x < 0 : 1/x ≤ (2 + sin x)/x ≤ 3/x",
+      "lim_{x→−∞} 1/x = 0 et lim_{x→−∞} 3/x = 0",
+      "Donc, d'après le théorème des gendarmes, lim_{x→−∞} (2 + sin x)/x = 0"
+    ],
+    "error_line": 3,
+    "error_type": "inequality not reversed when dividing by x < 0",
+    "forbidden_tools_if_used": ["hôpital", "hopital", "hospital", "taylor", "développement limité", "équivalent en"]
+  }
+]

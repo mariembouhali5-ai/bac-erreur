@@ -1,0 +1,223 @@
+{
+ "meta": {
+  "label": "claude_code",
+  "provider": "claude_code",
+  "model": "default"
+ },
+ "items": {
+  "pdf_p02_hw_variation_sign_table.png": {
+   "raw": "{\"lines\": [\"=> f est derivable sur chacun des intervalles ]-∞,0[ et ]2;+∞[\", \"et ∀x∈]-∞;0[ ∪ ]2;+∞[,\", \"f'(x) = ((3x^2(x-2) - x^3)/((x-2)^2)) / (2 sqrt((x^3)/(x-2)))\", \"= (x^2(3(x-2) - x)) / (2 sqrt((x^3)/(x-2)) (x-2)^2)\", \"= (x^2(2x-6)) / (2(x-2)^2 sqrt((x^3)/(x-2)))\", \"= (x^2(x-3)) / ((x-2)^2 f(x))\", \"2) b) f'(x) = 0 <=> x=0 ou x=3\", \"Tableau de variation :\", \"x | -∞ | 0 | 2 | 3 | +∞\", \"x^2 | + 0 | (zone hachurée entre 0 et 2) | + | +\", \"x-3 | - | | - 0 | +\", \"f(x) | + | | + | +\", \"f'(x) | - 0 | | - 0 | +\", \"f(x) | +∞ ↘ 0 | | +∞ ↘ 3√3 ↗ +∞\"]}",
+   "lines": [
+    "=> f est derivable sur chacun des intervalles ]-∞,0[ et ]2;+∞[",
+    "et ∀x∈]-∞;0[ ∪ ]2;+∞[,",
+    "f'(x) = ((3x^2(x-2) - x^3)/((x-2)^2)) / (2 sqrt((x^3)/(x-2)))",
+    "= (x^2(3(x-2) - x)) / (2 sqrt((x^3)/(x-2)) (x-2)^2)",
+    "= (x^2(2x-6)) / (2(x-2)^2 sqrt((x^3)/(x-2)))",
+    "= (x^2(x-3)) / ((x-2)^2 f(x))",
+    "2) b) f'(x) = 0 <=> x=0 ou x=3",
+    "Tableau de variation :",
+    "x | -∞ | 0 | 2 | 3 | +∞",
+    "x^2 | + 0 | (zone hachurée entre 0 et 2) | + | +",
+    "x-3 | - | | - 0 | +",
+    "f(x) | + | | + | +",
+    "f'(x) | - 0 | | - 0 | +",
+    "f(x) | +∞ ↘ 0 | | +∞ ↘ 3√3 ↗ +∞"
+   ],
+   "valid_json_lines": true,
+   "seconds": 5.2,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p03_hw_limits_subscripts.png": {
+   "raw": "{\"lines\": [\"lim_{x->-∞} f(x) = lim_{x->-∞} √((x^3)/(x-2))\", \"= lim_{x->-∞} √((x^2)/(1 - (2)/(x))) = +∞\", \"f(0)=0 ; f(3)=3√3\", \"lim_{2^+} f = lim_{x->2^+} √((x^3)/(x-2)) = +∞\", \"lim_{+∞} f = lim_{x->+∞} √((x^2)/(1 - (2)/(x))) = +∞\", \"3)a) • lim_{x->-∞} f(x) = +∞\", \"lim_{x->-∞} (f(x))/(x) = lim_{x->-∞} (-x)/(x) √((x)/(x-2))\", \"= lim_{x->-∞} - √((1)/(1 - (2)/(x))) = -1\", \"lim_{x->-∞} f(x)+x = lim_{x->-∞} √((x^3)/(x-2)) + x\", \"= lim_{x->-∞} x(-√((x)/(x-2)) + 1)\", \"= lim_{x->-∞} x( (1 - (x)/(x-2)) / (1 + √((x)/(x-2))) )\"]}",
+   "lines": [
+    "lim_{x->-∞} f(x) = lim_{x->-∞} √((x^3)/(x-2))",
+    "= lim_{x->-∞} √((x^2)/(1 - (2)/(x))) = +∞",
+    "f(0)=0 ; f(3)=3√3",
+    "lim_{2^+} f = lim_{x->2^+} √((x^3)/(x-2)) = +∞",
+    "lim_{+∞} f = lim_{x->+∞} √((x^2)/(1 - (2)/(x))) = +∞",
+    "3)a) • lim_{x->-∞} f(x) = +∞",
+    "lim_{x->-∞} (f(x))/(x) = lim_{x->-∞} (-x)/(x) √((x)/(x-2))",
+    "= lim_{x->-∞} - √((1)/(1 - (2)/(x))) = -1",
+    "lim_{x->-∞} f(x)+x = lim_{x->-∞} √((x^3)/(x-2)) + x",
+    "= lim_{x->-∞} x(-√((x)/(x-2)) + 1)",
+    "= lim_{x->-∞} x( (1 - (x)/(x-2)) / (1 + √((x)/(x-2))) )"
+   ],
+   "valid_json_lines": true,
+   "seconds": 4.3,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p05_hw_dense_fractions_roots.png": {
+   "raw": "{\"lines\": [\"Ainsi, la d'te d'eq y = x + 1 et une asymptote à C au v(+∞) = 1\", \"Ou bien :\", \"lim_{x->-∞} f(x) + x + 1 = lim_{x->-∞} sqrt((x^3)/(x-2)) + x + 1\", \"= ((x^3)/(x-2) - x^2)/((sqrt((x^3)/(x-2)) - x)(x-2)) + 1\", \"= (2x^2)/((-x sqrt((x)/(x-2)) - x) x × (1 - (2)/(x))) + 1\", \"= (-2x)/((sqrt((x)/(x-2)) + 1)) + 1\", \"= (-2)/((sqrt((1)/(1-(2)/(x))) + 1)(1 - (2)/(x))) + 1\", \"= 0\", \"lim_{x->+∞} f(x) - x - 1 = lim_{x->+∞} sqrt((x^3)/(x-2)) - x - 1\", \"= lim_{x->+∞} (2x^2)/((sqrt((x^3)/(x-2)) + x)(x-2)) - 1\", \"= lim_{x->+∞} (2)/((sqrt((1)/(1-(2)/(x))) + 1)(1 - (2)/(x))) - 1\"]}",
+   "lines": [
+    "Ainsi, la d'te d'eq y = x + 1 et une asymptote à C au v(+∞) = 1",
+    "Ou bien :",
+    "lim_{x->-∞} f(x) + x + 1 = lim_{x->-∞} sqrt((x^3)/(x-2)) + x + 1",
+    "= ((x^3)/(x-2) - x^2)/((sqrt((x^3)/(x-2)) - x)(x-2)) + 1",
+    "= (2x^2)/((-x sqrt((x)/(x-2)) - x) x × (1 - (2)/(x))) + 1",
+    "= (-2x)/((sqrt((x)/(x-2)) + 1)) + 1",
+    "= (-2)/((sqrt((1)/(1-(2)/(x))) + 1)(1 - (2)/(x))) + 1",
+    "= 0",
+    "lim_{x->+∞} f(x) - x - 1 = lim_{x->+∞} sqrt((x^3)/(x-2)) - x - 1",
+    "= lim_{x->+∞} (2x^2)/((sqrt((x^3)/(x-2)) + x)(x-2)) - 1",
+    "= lim_{x->+∞} (2)/((sqrt((1)/(1-(2)/(x))) + 1)(1 - (2)/(x))) - 1"
+   ],
+   "valid_json_lines": true,
+   "seconds": 5.9,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p07_printed_statement_with_figure.png": {
+   "raw": "{\"lines\": [\"II-(1) x∈ D_h ⇔ x∈ D_g et g(x) ∈ D_f\", \"⇔ (x≤-2 ou x≥2) et (g(x)≤0 ou g(x)≥2)\", \"⇔ (x≤-2 ou x≥2) et (x≤-2 ou x>2)\", \"Ainsi, D_g = ]-∞,-2] ∪ ]2;+∞[\", \"2). g est continue sur chacun des intervalles\", \"]-∞;2] et [2;+∞[ (d'après le graph)\", \"• f est continue sur chacun des intervalles\", \"]-∞;0] et [2;+∞[\", \"• ∀x∈ ]-∞;-2] ∪ [2;+∞[ , g(x)∈ ]-∞,0] ∪ [2;+∞[\", \"Ainsi, h est continue sur ]-∞;-2] et [2;+∞[\"]}",
+   "lines": [
+    "II-(1) x∈ D_h ⇔ x∈ D_g et g(x) ∈ D_f",
+    "⇔ (x≤-2 ou x≥2) et (g(x)≤0 ou g(x)≥2)",
+    "⇔ (x≤-2 ou x≥2) et (x≤-2 ou x>2)",
+    "Ainsi, D_g = ]-∞,-2] ∪ ]2;+∞[",
+    "2). g est continue sur chacun des intervalles",
+    "]-∞;2] et [2;+∞[ (d'après le graph)",
+    "• f est continue sur chacun des intervalles",
+    "]-∞;0] et [2;+∞[",
+    "• ∀x∈ ]-∞;-2] ∪ [2;+∞[ , g(x)∈ ]-∞,0] ∪ [2;+∞[",
+    "Ainsi, h est continue sur ]-∞;-2] et [2;+∞["
+   ],
+   "valid_json_lines": true,
+   "seconds": 5.0,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p10_hw_messiest.png": {
+   "raw": "{\"lines\": [\"=> 3 ≤ g(a) < g(b)   (g est strictement croissante sur [4;+∞[)\", \"=> f(g(a)) < f(g(b))   (f est strictement croissante sur [3;+∞[)\", \"=> h(a) < h(b)\", \"=> h est strictement croissante sur [4;+∞[\", \"5) lim_{x->-2^-} (h(x) - h(-2))/(x+2) = lim_{x->-2^-} (f(g(x)) - √2)/(x+2)\", \"= lim_{x->-2^-} (g(x) - g(-2))/(x+2) × (f(g(x)) - √2)/(g(x) - g(-2))\", \"• C_g admet une demi-tgte verticale à gauche en -2\", \"=> lim_{x->-2^-} (g(x) - g(-2))/(x+2) = -∞   (1)\", \"• lim_{x->-2^-} g(x) = -2\", \"lim_{x->-2} (f(x) - √2)/(x+2) = f'(-2) = (-5)/(4√2)\", \"=> lim_{x->-2^-} (f(g(x)) - √2)/(g(x)+2) = (-5)/(4√2)   (2)\", \"(1) et (2) => lim_{x->-2^-} (h(x) - h(-2))/(x+2) = +∞ => h n'est pas dérivable à gauche en -2\", \"=> C_h admet une demi-tgte verticale dirigée vers le bas au gauche en -2.\"]}",
+   "lines": [
+    "=> 3 ≤ g(a) < g(b)   (g est strictement croissante sur [4;+∞[)",
+    "=> f(g(a)) < f(g(b))   (f est strictement croissante sur [3;+∞[)",
+    "=> h(a) < h(b)",
+    "=> h est strictement croissante sur [4;+∞[",
+    "5) lim_{x->-2^-} (h(x) - h(-2))/(x+2) = lim_{x->-2^-} (f(g(x)) - √2)/(x+2)",
+    "= lim_{x->-2^-} (g(x) - g(-2))/(x+2) × (f(g(x)) - √2)/(g(x) - g(-2))",
+    "• C_g admet une demi-tgte verticale à gauche en -2",
+    "=> lim_{x->-2^-} (g(x) - g(-2))/(x+2) = -∞   (1)",
+    "• lim_{x->-2^-} g(x) = -2",
+    "lim_{x->-2} (f(x) - √2)/(x+2) = f'(-2) = (-5)/(4√2)",
+    "=> lim_{x->-2^-} (f(g(x)) - √2)/(g(x)+2) = (-5)/(4√2)   (2)",
+    "(1) et (2) => lim_{x->-2^-} (h(x) - h(-2))/(x+2) = +∞ => h n'est pas dérivable à gauche en -2",
+    "=> C_h admet une demi-tgte verticale dirigée vers le bas au gauche en -2."
+   ],
+   "valid_json_lines": true,
+   "seconds": 5.3,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p12_hw_easy_sparse.png": {
+   "raw": "{\"lines\": [\"lim_{x->+∞} (h(x))/(x) = lim_{x->+∞} (f(g(x)))/(x)\", \"= lim_{x->+∞} (f(g(x)))/(g(x)) × (g(x))/(x)\", \"• lim_{x->+∞} (g(x))/(x) = +∞ car C_g admet une BP de dir celle de l'axe [?] au v(+∞)\", \"• lim_{x->+∞} g(x) = +∞\", \"lim_{x->+∞} (f(x))/(x) = 1 } => lim_{x->+∞} (f(g(x)))/(g(x)) = 1\", \"=> lim_{x->+∞} (h(x))/(x) = +∞\", \"=> C_h admet une BP de dir celle de (O, j) dirigée vers le haut au v(+∞)\"]}",
+   "lines": [
+    "lim_{x->+∞} (h(x))/(x) = lim_{x->+∞} (f(g(x)))/(x)",
+    "= lim_{x->+∞} (f(g(x)))/(g(x)) × (g(x))/(x)",
+    "• lim_{x->+∞} (g(x))/(x) = +∞ car C_g admet une BP de dir celle de l'axe [?] au v(+∞)",
+    "• lim_{x->+∞} g(x) = +∞",
+    "lim_{x->+∞} (f(x))/(x) = 1 } => lim_{x->+∞} (f(g(x)))/(g(x)) = 1",
+    "=> lim_{x->+∞} (h(x))/(x) = +∞",
+    "=> C_h admet une BP de dir celle de (O, j) dirigée vers le haut au v(+∞)"
+   ],
+   "valid_json_lines": true,
+   "seconds": 4.8,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p14_printed_statement_plus_handwriting.png": {
+   "raw": "{\"lines\": [\"(1) x ↦ x+1 et x ↦ x sont derivables\", \"et strictement positives sur ]0;+∞[\", \"=> x ↦ √(x+1) et x ↦ (1)/(√x) sont derivables\", \"sur ]0;+∞[\", \"=> f: x ↦ √(x+1) (1 + (1)/(√x)) est derivable\", \"sur ]0;+∞[ et ∀x>0,\", \"f'(x) = (1)/(2√(x+1)) × (1 + (1)/(√x)) + √(x+1) × (-(1)/(2√x))/(x)\", \"= ((1)/(2√(x+1)) × (√x + 1)/(√x)) - (√(x+1))/(2x√x)\", \"= (x√x + x - x - 1)/(2x√(x+1) × √x)\", \"= (x√x - 1)/(2√(x^2+1) × x)\", \"f'(x) = 0 <=> x√x - 1 = 0\", \"<=> x√x = 1 <=> x^3 = 1\"]}",
+   "lines": [
+    "(1) x ↦ x+1 et x ↦ x sont derivables",
+    "et strictement positives sur ]0;+∞[",
+    "=> x ↦ √(x+1) et x ↦ (1)/(√x) sont derivables",
+    "sur ]0;+∞[",
+    "=> f: x ↦ √(x+1) (1 + (1)/(√x)) est derivable",
+    "sur ]0;+∞[ et ∀x>0,",
+    "f'(x) = (1)/(2√(x+1)) × (1 + (1)/(√x)) + √(x+1) × (-(1)/(2√x))/(x)",
+    "= ((1)/(2√(x+1)) × (√x + 1)/(√x)) - (√(x+1))/(2x√x)",
+    "= (x√x + x - x - 1)/(2x√(x+1) × √x)",
+    "= (x√x - 1)/(2√(x^2+1) × x)",
+    "f'(x) = 0 <=> x√x - 1 = 0",
+    "<=> x√x = 1 <=> x^3 = 1"
+   ],
+   "valid_json_lines": true,
+   "seconds": 5.0,
+   "cached": false,
+   "error": null
+  },
+  "photoA_asis.jpg": {
+   "raw": "{\"lines\": [\"φ(x) = g^-1(x) + g^-1(x) = g^-1(x) - g(x) = 0\", \"∀ x ∈ ]-[?], 1[\", \"Ex 2\", \"1) [?] (C) : courbe de f , (C') courbe de f'\", \"2) lim_{x->0} (f(x) - 1/2)/(x) = lim_{x->0} (f(x) - f(0))/(x - 0) = f'(0) = (1)/(2)\", \"lim_{x->0+} (2x)/(2f'(x) - 2) = lim_{x->0+} (2x - 2×0)/(2f'(x) - (1)/(2)×2) = lim_{x->0+} (2x - 2×0)/(2f'(x) - 2f'(0)) = lim_{x->0+} [?]\", \"= lim_{x->0+} (2x - 2×0)/((2f'(x) - 2f'(0))/(x) × x)\", \"= (1)/(f'(0)) [?] = +∞\", \"= lim_{x->0+} (x)/(f'(0)) × (1)/(x) = +∞\", \"[?] -> 0\"]}",
+   "lines": [
+    "φ(x) = g^-1(x) + g^-1(x) = g^-1(x) - g(x) = 0",
+    "∀ x ∈ ]-[?], 1[",
+    "Ex 2",
+    "1) [?] (C) : courbe de f , (C') courbe de f'",
+    "2) lim_{x->0} (f(x) - 1/2)/(x) = lim_{x->0} (f(x) - f(0))/(x - 0) = f'(0) = (1)/(2)",
+    "lim_{x->0+} (2x)/(2f'(x) - 2) = lim_{x->0+} (2x - 2×0)/(2f'(x) - (1)/(2)×2) = lim_{x->0+} (2x - 2×0)/(2f'(x) - 2f'(0)) = lim_{x->0+} [?]",
+    "= lim_{x->0+} (2x - 2×0)/((2f'(x) - 2f'(0))/(x) × x)",
+    "= (1)/(f'(0)) [?] = +∞",
+    "= lim_{x->0+} (x)/(f'(0)) × (1)/(x) = +∞",
+    "[?] -> 0"
+   ],
+   "valid_json_lines": true,
+   "seconds": 11.6,
+   "cached": false,
+   "error": null
+  },
+  "photoA_rotated.jpg": {
+   "raw": "{\"lines\": [\"h'(x) = g^[?](x) + g^[?](x) = g^[?](x) - g(x) = 0\", \"∀ x ∈ ]-1, 1[\", \"Ex 2\", \"1)\", \"(C) : correspond à f , (Γ) corresp à f'\", \"2) lim_{x->0} (f(x) - 1)/(x) = lim_{x->0} (f(x) - f(0))/(x - 0) = f'(0) = (1)/(2)\", \"lim_{x->0+} (2x)/(2f'(x) - 1) = lim_{x->0+} (2x - 2×0)/(2f'(x) - (1)/(2)×2) = lim_{x->0+} (2x - 2×0)/(2f'(x) - 2f'(0))\", \"= lim_{x->0+} (2x - 2×0)/(((2f'(x) - 2f'(0))/(x)) × x)\", \"= lim_{x->0+} (x)/(f'([?])) × (1)/(x) = +∞\", \"x->0\"]}",
+   "lines": [
+    "h'(x) = g^[?](x) + g^[?](x) = g^[?](x) - g(x) = 0",
+    "∀ x ∈ ]-1, 1[",
+    "Ex 2",
+    "1)",
+    "(C) : correspond à f , (Γ) corresp à f'",
+    "2) lim_{x->0} (f(x) - 1)/(x) = lim_{x->0} (f(x) - f(0))/(x - 0) = f'(0) = (1)/(2)",
+    "lim_{x->0+} (2x)/(2f'(x) - 1) = lim_{x->0+} (2x - 2×0)/(2f'(x) - (1)/(2)×2) = lim_{x->0+} (2x - 2×0)/(2f'(x) - 2f'(0))",
+    "= lim_{x->0+} (2x - 2×0)/(((2f'(x) - 2f'(0))/(x)) × x)",
+    "= lim_{x->0+} (x)/(f'([?])) × (1)/(x) = +∞",
+    "x->0"
+   ],
+   "valid_json_lines": true,
+   "seconds": 10.0,
+   "cached": false,
+   "error": null
+  },
+  "photoB_asis.jpg": {
+   "raw": "{\"lines\": [\"On note M le pt d' [?]\", \"(C) ∩ Δ = {M}\", \"Les courbes (C) et Δ s'intersectent qu'une seul fois en le [?]\", \"⇒ f(x) = x admet une unique [?] α\", \"2) a) f^-1 , J = [?] ]1/2 , 3/2[\", \"b) lim_{x->1} (f^-1(x))/(x-1) = lim_{x->1} (f^-1(x) - f^-1(1))/(x-1)\", \"= f^-1'(1) = (1)/(f'(f^-1(1))) = (1)/(f'(0)) = +∞\", \"f'(1) =\", \"3) a)\"]}",
+   "lines": [
+    "On note M le pt d' [?]",
+    "(C) ∩ Δ = {M}",
+    "Les courbes (C) et Δ s'intersectent qu'une seul fois en le [?]",
+    "⇒ f(x) = x admet une unique [?] α",
+    "2) a) f^-1 , J = [?] ]1/2 , 3/2[",
+    "b) lim_{x->1} (f^-1(x))/(x-1) = lim_{x->1} (f^-1(x) - f^-1(1))/(x-1)",
+    "= f^-1'(1) = (1)/(f'(f^-1(1))) = (1)/(f'(0)) = +∞",
+    "f'(1) =",
+    "3) a)"
+   ],
+   "valid_json_lines": true,
+   "seconds": 8.7,
+   "cached": false,
+   "error": null
+  },
+  "photoB_rotated.jpg": {
+   "raw": "{\"lines\": [\"(C) ∩ Δ = {M}\", \"Les courbes (C) et Δ s'intersectent qu'une seul fois [?]\", \"=> f(x) = x admet une unique s[?] α\", \"2)a) f^-1 , J = ]1/2 , 3/2[\", \"b) lim_{x->1} (f^-1(x))/(x-1) = lim_{x->1} (f^-1(x) - f^-1(1))/(x-1)\", \"= f^-1'(1)      (1)/(f'(f^-1(1)))      = (1)/(f'(0)) = +∞\", \"f'(1) =\", \"3)a)\"]}",
+   "lines": [
+    "(C) ∩ Δ = {M}",
+    "Les courbes (C) et Δ s'intersectent qu'une seul fois [?]",
+    "=> f(x) = x admet une unique s[?] α",
+    "2)a) f^-1 , J = ]1/2 , 3/2[",
+    "b) lim_{x->1} (f^-1(x))/(x-1) = lim_{x->1} (f^-1(x) - f^-1(1))/(x-1)",
+    "= f^-1'(1)      (1)/(f'(f^-1(1)))      = (1)/(f'(0)) = +∞",
+    "f'(1) =",
+    "3)a)"
+   ],
+   "valid_json_lines": true,
+   "seconds": 9.2,
+   "cached": false,
+   "error": null
+  }
+ }
+}

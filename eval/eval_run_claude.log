@@ -1,0 +1,49 @@
+BASELINE model: claude_code:default
+OURS model:     claude_code:default
+chapter: Limits and derivatives | 10 of 10 cases to run | workers: 3 | timeout 90s per call
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+  done [1/10] lim_rational_inf in 6.0s | real calls so far: 2
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+  done [2/10] deriv_product_expand in 10.6s | real calls so far: 4
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+  done [3/10] deriv_quotient_order in 14.8s | real calls so far: 6
+[llm] REAL call (claude_code:default, step=-)
+  done [4/10] lim_poly_minus_inf_sign in 10.0s | real calls so far: 7
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+  done [5/10] lim_conjugate_square in 12.5s | real calls so far: 11
+[llm] REAL call (claude_code:default, step=-)
+  done [6/10] deriv_sqrt_composite in 11.4s | real calls so far: 12
+[llm] REAL call (claude_code:default, step=-)
+  done [7/10] tangent_swap in 12.1s | real calls so far: 13
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+[llm] REAL call (claude_code:default, step=-)
+  done [8/10] variation_trinomial_sign in 13.3s | real calls so far: 17
+  done [9/10] ivt_uniqueness_unjustified in 11.1s | real calls so far: 18
+  done [10/10] squeeze_negative_divide in 12.6s | real calls so far: 19
+
+| metric               | baseline | ours |
+|----------------------|----------|------|
+| line_hit             |     100% |  90% |
+| tool_compliant       |     100% | 100% |
+| gave_full_solution   |     100% |  20% |
+
+OURS failures (show these honestly):
+  deriv_product_expand: said line None, expected 5 (algebra slip (distribution 2x × 2))
+  lim_conjugate_square: looks like it gave the full solution
+  variation_trinomial_sign: looks like it gave the full solution
+
+Cases with errors/timeouts (redo with --only-missing): none
+
+Total 41s. Real (non-cached) LLM calls this run: 19
+  claude_code:default: 19
+Saved eval\results.json

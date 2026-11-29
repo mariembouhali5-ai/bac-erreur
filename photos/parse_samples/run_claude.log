@@ -1,0 +1,24 @@
+[claude_code] provider: claude_code:default | 11 images
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] pdf_p02_hw_variation_sign_table.png: 14 lines, 5.2s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] pdf_p03_hw_limits_subscripts.png: 11 lines, 4.3s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] pdf_p05_hw_dense_fractions_roots.png: 11 lines, 5.9s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] pdf_p07_printed_statement_with_figure.png: 10 lines, 5.0s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] pdf_p10_hw_messiest.png: 13 lines, 5.3s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] pdf_p12_hw_easy_sparse.png: 7 lines, 4.8s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] pdf_p14_printed_statement_plus_handwriting.png: 12 lines, 5.0s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] photoA_asis.jpg: 10 lines, 11.6s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] photoA_rotated.jpg: 10 lines, 10.0s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] photoB_asis.jpg: 9 lines, 8.7s
+[llm] REAL call (claude_code:default, step=transcribe)
+[claude_code] photoB_rotated.jpg: 8 lines, 9.2s
+[claude_code] real calls: 11

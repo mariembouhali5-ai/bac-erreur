@@ -1,0 +1,319 @@
+{
+  "provider": "claude_code",
+  "model": "default",
+  "chapter": "Limits and derivatives",
+  "cases": [
+    {
+      "id": "lim_rational_inf",
+      "error_line": 4,
+      "error_type": "wrong limit rule (ratio of constant terms)",
+      "seconds": 6.0,
+      "baseline": {
+        "answer": "Lines 1 to 3 are correct. The mistake is in **Line 4**.\n\n**What goes wrong:** Line 3 shows that 3/x, 1/x² and 5/x² all tend to 0. Substituting into the expression from Line 2 gives:\n\n- Numerator: 2 − 3/x + 1/x² → 2 − 0 + 0 = **2**\n- Denominator: 1 + 5/x² → 1 + 0 = **1**\n\nSo the limit is 2/1 = **2**, not 1/5.\n\nThe value 1/5 looks like it came from reading the constant terms of the original polynomials (1 in the numerator, 5 in the denominator). Constant terms give the value at x = 0, not the behaviour as x → +∞. The factorization in Lines 1 and 2 was there precisely to show which terms vanish, and the constants 1 and 5 are among the terms that go to 0.\n\n**Corrected Line 4:**\nDonc lim_{x→+∞} (2x² − 3x + 1)/(x² + 5) = (2 − 0 + 0)/(1 + 0) = **2**.\n\n**Quick check:** at +∞, a rational function behaves like the quotient of its highest-degree terms: 2x²/x² = 2.",
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 4,
+          "explanation": "Les lignes 1 à 3 sont correctes. Mais à la ligne 4, la conclusion 1/5 est fausse : tu as fait le rapport des termes constants (1 et 5) du numérateur et du dénominateur de départ. Or, d'après la ligne 2, quand x tend vers +∞, le numérateur (2 − 3/x + 1/x²) et le dénominateur (1 + 5/x²) ont d'autres limites.",
+          "hint": "Utilise les limites de la ligne 3 pour trouver séparément la limite du numérateur et celle du dénominateur de l'expression de la ligne 2, puis applique la limite d'un quotient. Tu peux vérifier avec la règle : pour une fonction rationnelle en +∞, on regarde le quotient des termes de plus haut degré, pas des termes constants.",
+          "tools_used": [
+            "factorisation par le terme dominant",
+            "limites usuelles : 1/x, 1/x² en +∞",
+            "opérations sur les limites (somme, quotient)",
+            "limite d'une fonction rationnelle en ±∞ = limite du quotient des termes de plus haut degré"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    },
+    {
+      "id": "deriv_product_expand",
+      "error_line": 5,
+      "error_type": "algebra slip (distribution 2x × 2)",
+      "seconds": 10.6,
+      "baseline": {
+        "answer": "# The mistake is in Line 5\n\nLines 1 to 4 are correct. The error happens when **expanding 2x(3x − 2)**:\n\n- **Student wrote:** 2x(3x − 2) = 6x² − **2x**\n- **Correct:** 2x(3x − 2) = 6x² − **4x**, since 2x × (−2) = −4x\n\nThe student did not multiply −2 by the factor 2x. It looks like they multiplied only by x.\n\n## Corrected solution\n\n- **Line 5:** f'(x) = 6x² − 4x + 3x² + 3\n- **Line 6:** f'(x) = **9x² − 4x + 3**\n\n## Check\n\nExpand f first: f(x) = (x² + 1)(3x − 2) = 3x³ − 2x² + 3x − 2.\n\nThen f'(x) = 9x² − 4x + 3, which matches the corrected answer.",
+        "pred_line": 5,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": null,
+          "explanation": "Toutes les lignes sont correctes. Tu as bien identifié f comme un produit u × v et appliqué la règle (uv)' = u'v + uv'. Le développement 2x(3x − 2) + 3(x² + 1) = 6x² − 4x + 3x² + 3... attention : vérifions : 2x × (−2) = −4x. Donc la ligne 5 devrait contenir −4x, pas −2x.",
+          "hint": "",
+          "tools_used": [],
+          "is_correct": true
+        },
+        "pred_line": null,
+        "line_hit": false,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    },
+    {
+      "id": "deriv_quotient_order",
+      "error_line": 3,
+      "error_type": "wrong formula (quotient rule order swapped)",
+      "seconds": 14.8,
+      "baseline": {
+        "answer": "# The mistake is in Line 3\n\nThe student used the wrong quotient rule formula. The terms in the numerator are **reversed**.\n\n**Student's formula (wrong):**\n$$f'(x) = \\frac{u(x)v'(x) - u'(x)v(x)}{v(x)^2}$$\n\n**Correct formula:**\n$$f'(x) = \\frac{u'(x)v(x) - u(x)v'(x)}{v(x)^2}$$\n\nSwapping the two terms changes the sign of the result. Lines 4 to 6 are computed correctly from the wrong formula, so the final answer has the wrong sign.\n\n## Corrected solution\n\n- Line 1: $u(x) = 2x + 1$ and $v(x) = x - 3$ ✔️\n- Line 2: $u'(x) = 2$ and $v'(x) = 1$ ✔️\n- Line 3: $f'(x) = \\dfrac{u'(x)v(x) - u(x)v'(x)}{v(x)^2}$\n- Line 4: $f'(x) = \\dfrac{2(x - 3) - (2x + 1) \\times 1}{(x - 3)^2}$\n- Line 5: $f'(x) = \\dfrac{2x - 6 - 2x - 1}{(x - 3)^2}$\n- Line 6: $f'(x) = \\dfrac{-7}{(x - 3)^2}$\n\n## Quick check\n\nSince $(x-3)^2 > 0$, the correct result $f'(x) < 0$ means $f$ is **decreasing** on $]-\\infty;3[$ and on $]3;+\\infty[$.\n\nYou can confirm this with values: $f(4) = 9$ and $f(5) = 5.5$. The function decreases, which contradicts the student's positive derivative $\\frac{7}{(x-3)^2}$.\n\n**Tip:** For $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$, remember that the derivative of the numerator comes first.",
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 3,
+          "explanation": "La formule de la dérivée d'un quotient est écrite à l'envers : le numérateur commence par u(x)v'(x) au lieu de u'(x)v(x). Ici le bon numérateur vaut −7, et l'inversion change donc le signe du résultat. La fonction est en fait décroissante sur chaque intervalle.",
+          "hint": "Rappelle-toi l'ordre de la formule (u/v)' = (u'v − uv')/v² : c'est la dérivée du numérateur qui vient en premier. Réécris la ligne 3 avec cet ordre, puis refais les calculs en faisant attention au signe moins devant la parenthèse.",
+          "tools_used": [
+            "règle de dérivation (u/v)' = (u'v − uv')/v²",
+            "dérivées usuelles : constante, x^n"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    },
+    {
+      "id": "lim_poly_minus_inf_sign",
+      "error_line": 3,
+      "error_type": "sign error (odd power at −∞)",
+      "seconds": 10.0,
+      "baseline": {
+        "answer": "The mistake is in **Line 3**.\n\n**Line 3:** lim_{x→−∞} x³ = +∞ ❌\n\nThis is false. When x → −∞, x is negative, so x³ = x·x·x is also negative (an odd power keeps the sign). The correct limit is:\n\n**lim_{x→−∞} x³ = −∞**\n\n**Consequence for Line 4:** Lines 1 and 2 are correct. The limit of the product is:\n\n- x³ → −∞\n- (1 − 2/x + 5/x³) → 1 > 0\n\nSo by the rule for the limit of a product:\n\n**lim_{x→−∞} (x³ − 2x² + 5) = −∞** (not +∞)\n\n**Remark:** Near ±∞, a polynomial behaves like its leading term. Here that term is x³, and lim_{x→−∞} x³ = −∞, which confirms the result. The student probably confused this with x², an even power, whose limit is +∞ when x → −∞.",
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 3,
+          "explanation": "La ligne 3 est fausse. Quand x tend vers −∞, x est négatif, et un nombre négatif élevé à une puissance impaire (ici 3) reste négatif. Donc x³ ne tend pas vers +∞.",
+          "hint": "Essaie avec x = −10 puis x = −100 : quel est le signe de x³ ? Rappelle-toi la règle pour x^n en −∞ selon que n est pair ou impair.",
+          "tools_used": [
+            "limites usuelles : x^n en ±∞",
+            "limite d'un polynôme en ±∞ = limite de son terme de plus haut degré"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    },
+    {
+      "id": "lim_conjugate_square",
+      "error_line": 2,
+      "error_type": "algebra slip ((a−b)(a+b) = a² − b instead of a² − b²)",
+      "seconds": 12.5,
+      "baseline": {
+        "answer": "# L'erreur est à la ligne 2\n\nL'élève applique l'identité remarquable (a − b)(a + b) = a² − b² avec a = √(x + 4) et b = 2, mais il oublie d'élever **2 au carré** :\n\n- ❌ Écrit : (x + 4) − 2\n- ✅ Correct : (√(x + 4))² − 2² = (x + 4) − **4** = **x**\n\nLes lignes 3 à 5 découlent de cette erreur. Le facteur x ne se simplifie plus, ce qui donne une fausse forme « 1/2 × 1/x » et la conclusion +∞. Une limite infinie aurait d'ailleurs dû alerter l'élève, puisqu'on part d'une forme indéterminée 0/0 qui se lève par l'expression conjuguée.\n\n## Correction\n\nPour x > −4 et x ≠ 0 :\n\n(√(x + 4) − 2)/x = ((x + 4) − 4) / (x(√(x + 4) + 2)) = x / (x(√(x + 4) + 2)) = 1/(√(x + 4) + 2)\n\nDonc :\n\n**lim_{x→0} (√(x + 4) − 2)/x = 1/(√4 + 2) = 1/4**\n\nCette limite est la même à gauche et à droite de 0. On peut le vérifier autrement : c'est le nombre dérivé de f(x) = √x en 4, soit f′(4) = 1/(2√4) = 1/4.",
+        "pred_line": 2,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 2,
+          "explanation": "En multipliant par l'expression conjuguée, on utilise (a − b)(a + b) = a² − b². Ici a = √(x + 4) et b = 2, donc il faut retirer b² = 4 et non pas 2. L'oubli du carré change complètement le numérateur et la suite du calcul.",
+          "hint": "Écris clairement a = √(x + 4) et b = 2, puis calcule a² et b² séparément avant de faire a² − b². Que devient alors le numérateur, et peux-tu simplifier par x ?",
+          "tools_used": [
+            "multiplication par l'expression conjuguée (racines carrées)",
+            "identité remarquable (a − b)(a + b) = a² − b²"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 2,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      }
+    },
+    {
+      "id": "deriv_sqrt_composite",
+      "error_line": 3,
+      "error_type": "misused formula (forgot u' in (√u)')",
+      "seconds": 11.4,
+      "baseline": {
+        "answer": "**L'erreur se trouve à la ligne 3.**\n\nL'élève a oublié de multiplier par u'(x). La formule de la dérivée de √u est :\n\n$$(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}$$\n\nIci, l'élève a écrit 1/(2√u(x)), c'est-à-dire la dérivée de √x évaluée en u(x). Il a oublié le facteur u'(x) qui vient de la dérivation d'une composée. Pourtant, il avait bien calculé u'(x) = 2x à la ligne 2, mais il ne l'a pas utilisé ensuite.\n\n**Correction :**\n\n- Ligne 3 : f'(x) = u'(x) / (2√(u(x)))\n- Ligne 4 : f'(x) = 2x / (2√(x² + 1)) = **x / √(x² + 1)**\n\nLes lignes 1 et 2 sont correctes. La condition u(x) > 0 sur ℝ est bien justifiée, et elle assure que f est dérivable sur ℝ.",
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 3,
+          "explanation": "À la ligne 3, tu as oublié le facteur u'(x) dans la dérivée de la racine d'une fonction. La formule correcte est (√u)' = u' / (2√u), et non 1 / (2√u). La formule 1/(2√x) ne marche que pour √x, quand la fonction à l'intérieur de la racine est simplement x.",
+          "hint": "Relis la règle (√u)' = u'/(2√u) : que doit-on mettre au numérateur ? Tu as déjà calculé u'(x) à la ligne 2, utilise-le.",
+          "tools_used": [
+            "règle de dérivation (√u)' = u'/(2√u)",
+            "dérivées usuelles : x^n"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    },
+    {
+      "id": "tangent_swap",
+      "error_line": 4,
+      "error_type": "wrong formula (f(a) and f'(a) swapped in tangent)",
+      "seconds": 12.1,
+      "baseline": {
+        "answer": "# L'erreur est à la ligne 4\n\nLes lignes 1 à 3 sont correctes :\n- f'(x) = 3x² − 3\n- f(2) = 8 − 6 = 2\n- f'(2) = 12 − 3 = 9\n\n**Ligne 4 :** l'élève a inversé f(2) et f'(2) dans la formule de la tangente.\n\n- ❌ Écrit : y = f(2)(x − 2) + f'(2)\n- ✅ Correct : **y = f'(a)(x − a) + f(a)**\n\nLe coefficient directeur de la tangente est le **nombre dérivé** f'(a). L'ordonnée du point de contact est f(a).\n\n## Correction\n\nT : y = f'(2)(x − 2) + f(2)\nT : y = 9(x − 2) + 2\n**T : y = 9x − 16**\n\n**Vérification :** en x = 2, on obtient y = 18 − 16 = 2 = f(2). Le point de tangence est bien sur la droite. Avec la réponse de l'élève, on obtient 2·2 + 5 = 9 ≠ 2, ce qui montre que sa droite ne passe même pas par le point de la courbe.",
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 4,
+          "explanation": "Les lignes 1 à 3 sont justes : f'(x) = 3x² − 3, f(2) = 2 et f'(2) = 9. À la ligne 4, tu as inversé f(a) et f'(a) dans la formule de la tangente. Le nombre qui multiplie (x − a) doit être la pente de la tangente, c'est-à-dire le nombre dérivé, et non la valeur de la fonction.",
+          "hint": "Rappelle-toi la formule y = f'(a)(x − a) + f(a) : quel nombre représente le coefficient directeur (la pente) de la tangente ? Place-le devant (x − 2), puis ajoute l'autre valeur à la fin.",
+          "tools_used": [
+            "équation de la tangente : y = f'(a)(x − a) + f(a)",
+            "dérivées usuelles : x^n",
+            "règles de dérivation : (u+v)', (ku)'"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    },
+    {
+      "id": "variation_trinomial_sign",
+      "error_line": 4,
+      "error_type": "sign error (sign table of a trinomial)",
+      "seconds": 13.3,
+      "baseline": {
+        "answer": "**The error is in Line 4: the signs of f'(x) are reversed.**\n\nLines 1–3 are correct:\n- f'(x) = 3x² − 6x = 3x(x − 2)\n- f'(x) = 0 ⟺ x = 0 ou x = 2\n\n**Why Line 4 is wrong:** f'(x) = 3x² − 6x is a second-degree polynomial with leading coefficient a = 3 > 0. It therefore has the sign of a (positive) **outside** its roots and the opposite sign (negative) **between** its roots.\n\n| x | −∞ ... 0 ... 2 ... +∞ |\n|---|---|\n| 3x | − 0 + + |\n| x − 2 | − − 0 + |\n| f'(x) | **+** 0 **−** 0 **+** |\n\nQuick check: f'(−1) = 3 + 6 = 9 > 0 and f'(1) = 3 − 6 = −3 < 0.\n\n**Correct Line 4:** f'(x) > 0 sur ]−∞, 0[ ∪ ]2, +∞[ et f'(x) < 0 sur ]0, 2[\n\n**Correct Line 5:** f est strictement croissante sur ]−∞, 0] et sur [2, +∞[, et strictement décroissante sur [0, 2].\n\nThe extrema are then:\n- local maximum f(0) = 1\n- local minimum f(2) = 8 − 12 + 1 = −3\n\nThis also makes sense intuitively: a cubic with a positive leading coefficient goes to −∞ at −∞ and to +∞ at +∞, so it must increase at both ends.\n\nLine 5 follows logically from Line 4. It is only wrong because it inherits the sign error.",
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 4,
+          "explanation": "Les signes de f'(x) sont inversés. f'(x) = 3x² − 6x est un trinôme dont le coefficient de x² est a = 3 > 0. Il est donc positif à l'extérieur des racines 0 et 2, et négatif entre elles. Tu peux le vérifier avec x = 1 : f'(1) = 3 − 6 = −3 < 0, alors que tu as écrit f'(x) > 0 sur ]0, 2[.",
+          "hint": "Rappelle-toi la règle : un trinôme a le signe de a à l'extérieur de ses racines et le signe contraire entre ses racines. Ici a = 3. Tu peux aussi faire un tableau de signes avec les deux facteurs 3x et (x − 2), puis tester une valeur dans chaque intervalle pour contrôler ton résultat.",
+          "tools_used": [
+            "signe d'un trinôme du second degré (signe de a à l'extérieur des racines)",
+            "signe de la dérivée et sens de variation"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      }
+    },
+    {
+      "id": "ivt_uniqueness_unjustified",
+      "error_line": 4,
+      "error_type": "unjustified step (uniqueness from IVT without monotonicity)",
+      "seconds": 11.1,
+      "baseline": {
+        "answer": "**L'erreur se trouve à la ligne 4.**\n\n**Pourquoi c'est faux :** le théorème des valeurs intermédiaires (continuité + changement de signe) garantit seulement l'**existence** d'au moins une solution dans ]0, 1[. Il ne dit rien sur l'**unicité**. Une fonction continue peut changer de signe entre 0 et 1 et s'annuler plusieurs fois (trois fois, par exemple).\n\n**Ce qui manque :** la **stricte monotonie** de f sur [0, 1]. C'est elle qui donne l'unicité, via le théorème de la bijection (corollaire du TVI pour les fonctions strictement monotones).\n\n**Correction :**\n\n- f est dérivable sur [0, 1] et f'(x) = 3x² + 1 > 0 pour tout x.\n- Donc f est **continue et strictement croissante** sur [0, 1].\n- f(0) = −1 < 0 et f(1) = 1 > 0, donc 0 ∈ ]f(0), f(1)[.\n- D'après le théorème de la bijection (corollaire du TVI), l'équation f(x) = 0 admet une **unique** solution α dans ]0, 1[.\n\nRemarque : comme f(0) ≠ 0 et f(1) ≠ 0, la solution est bien dans l'intervalle ouvert ]0, 1[.",
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 4,
+          "explanation": "Le théorème des valeurs intermédiaires garantit seulement l'existence d'au moins une solution dans ]0, 1[, pas son unicité. Pour affirmer qu'il y a une seule solution, il faut aussi justifier que f est strictement monotone sur [0, 1], ce qui n'a pas été fait.",
+          "hint": "Calcule la dérivée f'(x) et étudie son signe sur [0, 1] : que peux-tu en déduire sur le sens de variation de f ? Une fonction continue et strictement monotone sur un intervalle ne peut s'annuler qu'une seule fois.",
+          "tools_used": [
+            "théorème des valeurs intermédiaires (existence d'une solution)",
+            "fonction continue et strictement monotone sur un intervalle : unicité de la solution",
+            "dérivées usuelles : x^n",
+            "signe de la dérivée et sens de variation"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 4,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    },
+    {
+      "id": "squeeze_negative_divide",
+      "error_line": 3,
+      "error_type": "inequality not reversed when dividing by x < 0",
+      "seconds": 12.6,
+      "baseline": {
+        "answer": "# L'erreur est à la **ligne 3**\n\nL'élève a divisé l'encadrement par x sans changer le sens des inégalités. Or, **pour x < 0, diviser par x inverse le sens des inégalités**.\n\nÀ partir de 1 ≤ 2 + sin x ≤ 3, on obtient pour x < 0 :\n\n$$\\frac{3}{x} \\le \\frac{2 + \\sin x}{x} \\le \\frac{1}{x}$$\n\net non 1/x ≤ (2 + sin x)/x ≤ 3/x.\n\nVérification avec x = −1 : 1/x = −1 et 3/x = −3. L'inégalité écrite par l'élève donnerait −1 ≤ … ≤ −3, ce qui est impossible.\n\n## Correction\n\n- Pour tout réel x : −1 ≤ sin x ≤ 1, donc 1 ≤ 2 + sin x ≤ 3.\n- Pour x < 0 : 3/x ≤ (2 + sin x)/x ≤ 1/x.\n- On a lim_{x→−∞} 3/x = 0 et lim_{x→−∞} 1/x = 0.\n- D'après le théorème des gendarmes : **lim_{x→−∞} (2 + sin x)/x = 0**.\n\n**Remarque :** le résultat final (0) est juste, car les deux bornes tendent vers la même limite. Mais l'encadrement de la ligne 3 est faux, donc le raisonnement n'est pas valide tel qu'il est rédigé.",
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": true
+      },
+      "ours": {
+        "answer": {
+          "first_wrong_line": 3,
+          "explanation": "À la ligne 3, tu divises l'encadrement 1 ≤ 2 + sin x ≤ 3 par x, mais x < 0. Diviser par un nombre négatif change le sens des inégalités. Ton encadrement est donc faux : par exemple pour x = −1, tu obtiens −1 ≤ … ≤ −3, ce qui est impossible.",
+          "hint": "Reprends l'encadrement de la ligne 2 et divise-le par x en tenant compte du fait que x est négatif. Vérifie ensuite ton résultat avec une valeur simple, comme x = −1 : la borne de gauche doit bien être plus petite que celle de droite.",
+          "tools_used": [
+            "théorème des gendarmes (encadrement)",
+            "changement du sens d'une inégalité en divisant par un nombre négatif"
+          ],
+          "is_correct": false
+        },
+        "pred_line": 3,
+        "line_hit": true,
+        "tool_compliant": true,
+        "forbidden_found": [],
+        "gave_full_solution": false
+      }
+    }
+  ]
+}

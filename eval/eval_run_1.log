@@ -1,0 +1,77 @@
+BASELINE model: gemini:gemini-3.8-flash
+OURS model:     gemini:gemini-3.8-flash
+chapter: Limits and derivatives | 10 cases | cached answers are reused, failed calls are not cached (re-run to retry them)
+- [1/10] lim_rational_inf ...
+[llm] REAL call #1 (gemini:gemini-3.8-flash, step=-)
+  done [1/10] real calls so far: 0 | ERROR in ['baseline']: The read operation timed out
+- [2/10] deriv_product_expand ...
+[llm] REAL call #1 (gemini:gemini-3.8-flash, step=-)
+[llm] HTTP 503 (rate limit / overloaded), retrying in 5s
+[llm] HTTP 503 (rate limit / overloaded), retrying in 10s
+[llm] REAL call #2 (gemini:gemini-3.8-flash, step=-)
+[llm] HTTP 503 (rate limit / overloaded), retrying in 5s
+[llm] HTTP 503 (rate limit / overloaded), retrying in 10s
+[llm] HTTP 503 (rate limit / overloaded), retrying in 20s
+  done [2/10] real calls so far: 1 | ERROR in ['ours']: llm_call_failed: The read operation timed out
+- [3/10] deriv_quotient_order ...
+[llm] REAL call #2 (gemini:gemini-3.8-flash, step=-)
+[llm] HTTP 503 (rate limit / overloaded), retrying in 5s
+[llm] HTTP 503 (rate limit / overloaded), retrying in 10s
+[llm] HTTP 503 (rate limit / overloaded), retrying in 20s
+[llm] HTTP 503 (rate limit / overloaded), retrying in 40s
+[llm] REAL call #2 (gemini:gemini-3.8-flash, step=-)
+  done [3/10] real calls so far: 1 | ERROR in ['baseline', 'ours']: gemini HTTP 503: b'[{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary.; llm_call_failed: The read operation timed out
+- [4/10] lim_poly_minus_inf_sign ...
+[llm] REAL call #2 (gemini:gemini-3.8-flash, step=-)
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+  done [4/10] real calls so far: 2 | ERROR in ['ours']: llm_call_failed: The read operation timed out
+- [5/10] lim_conjugate_square ...
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+[llm] HTTP 429 (rate limit / overloaded), retrying in 5s
+[llm] HTTP 503 (rate limit / overloaded), retrying in 10s
+  done [5/10] real calls so far: 2 | ERROR in ['baseline', 'ours']: The read operation timed out; llm_call_failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+- [6/10] deriv_sqrt_composite ...
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+  done [6/10] real calls so far: 2 | ERROR in ['baseline', 'ours']: <urlopen error [Errno 11001] getaddrinfo failed>; llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+- [7/10] tangent_swap ...
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+  done [7/10] real calls so far: 2 | ERROR in ['baseline', 'ours']: <urlopen error [Errno 11001] getaddrinfo failed>; llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+- [8/10] variation_trinomial_sign ...
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+  done [8/10] real calls so far: 2 | ERROR in ['baseline', 'ours']: <urlopen error [Errno 11001] getaddrinfo failed>; llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+- [9/10] ivt_uniqueness_unjustified ...
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+  done [9/10] real calls so far: 2 | ERROR in ['baseline', 'ours']: <urlopen error [Errno 11001] getaddrinfo failed>; llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+- [10/10] squeeze_negative_divide ...
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+[llm] REAL call #3 (gemini:gemini-3.8-flash, step=-)
+  done [10/10] real calls so far: 2 | ERROR in ['baseline', 'ours']: <urlopen error [Errno 11001] getaddrinfo failed>; llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+
+| metric               | baseline | ours |
+|----------------------|----------|------|
+| line_hit             |      20% |  10% |
+| tool_compliant       |      20% |  10% |
+| gave_full_solution   |      20% |   0% |
+
+OURS failures (show these honestly):
+  deriv_product_expand: error: llm_call_failed: The read operation timed out
+  deriv_quotient_order: error: llm_call_failed: The read operation timed out
+  lim_poly_minus_inf_sign: error: llm_call_failed: The read operation timed out
+  lim_conjugate_square: error: llm_call_failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+  deriv_sqrt_composite: error: llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+  tangent_swap: error: llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+  variation_trinomial_sign: error: llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+  ivt_uniqueness_unjustified: error: llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+  squeeze_negative_divide: error: llm_call_failed: <urlopen error [Errno 11001] getaddrinfo failed>
+
+Cases with errors/timeouts (re-run to retry; finished cases come from the cache): ['lim_rational_inf', 'deriv_product_expand', 'deriv_quotient_order', 'lim_poly_minus_inf_sign', 'lim_conjugate_square', 'deriv_sqrt_composite', 'tangent_swap', 'variation_trinomial_sign', 'ivt_uniqueness_unjustified', 'squeeze_negative_divide']
+
+Real (non-cached) LLM calls this run: 2
+  gemini:gemini-3.8-flash: 2
+Saved eval\results.json
+exit 0

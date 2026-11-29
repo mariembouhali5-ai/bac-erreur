@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Claude Code",
+			"type": "shell",
+			"command": "C:\\Users\\adema\\.local\\bin\\claude.exe",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

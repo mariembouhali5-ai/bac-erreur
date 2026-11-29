@@ -1,0 +1,18 @@
+BASELINE model: gemini:gemini-3.8-flash
+OURS model:     gemini:gemini-3.8-flash
+chapter: Limits and derivatives | 10 cases | cached answers are reused, failed calls are not cached (re-run to retry them)
+- [1/10] lim_rational_inf ...
+[llm] REAL call #1 (gemini:gemini-3.8-flash, step=-)
+[llm] HTTP 429 (rate limit / overloaded), retrying in 5s
+  done [1/10] real calls so far: 1
+- [2/10] deriv_product_expand ...
+[llm] REAL call #2 (gemini:gemini-3.8-flash, step=-)
+[llm] HTTP 429 (rate limit / overloaded), retrying in 5s
+[llm] HTTP 429 (rate limit / overloaded), retrying in 10s
+[llm] HTTP 429 (rate limit / overloaded), retrying in 20s
+[llm] HTTP 429 (rate limit / overloaded), retrying in 40s
+  done [2/10] real calls so far: 1 | ERROR in ['ours']: llm_call_failed: gemini HTTP 429: b'[{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing deta
+- [3/10] deriv_quotient_order ...
+[llm] REAL call #2 (gemini:gemini-3.8-flash, step=-)
+[llm] HTTP 429 (rate limit / overloaded), retrying in 5s
+[llm] HTTP 429 (rate limit / overloaded), retrying in 10s

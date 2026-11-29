@@ -1,0 +1,53 @@
+[
+  {
+    "id": "lim_rational_inf",
+    "error_line": 4,
+    "error_type": "wrong limit rule (ratio of constant terms)",
+    "baseline": {
+      "answer": "The mistake is in **Line 4**.\n\nThe student correctly identified in Line 3 that $\\lim_{x\\to+\\infty} \\frac{3}{x} = 0$, $\\lim_{x\\to+\\infty} \\frac{1}{x^2} = 0$, and $\\lim_{x\\to+\\infty} \\frac{5}{x^2} = 0$. \n\nHowever, substituting these values into the expression from Line 2 gives:\n$$\\lim_{x\\to+\\infty} \\frac{2 - \\frac{3}{x} + \\frac{1}{x^2}}{1 + \\frac{5}{x^2}} = \\frac{2 - 0 + 0}{1 + 0} = \\frac{2}{1} = 2$$\n\nThe student mistakenly took the ratio of the constants $\\frac{1}{5}$ (likely from the terms $+1$ and $+5$ in the original expression) instead of computing $\\frac{2}{1} = 2$.",
+      "pred_line": 4,
+      "line_hit": true,
+      "tool_compliant": true,
+      "forbidden_found": [],
+      "gave_full_solution": true
+    },
+    "ours": {
+      "answer": {
+        "first_wrong_line": 4,
+        "explanation": "Tu as correctement calculé que les termes en 1/x et 1/x² tendent vers 0. Cependant, au numérateur il reste 2 et au dénominateur il reste 1, tu as donc confondu les termes constants restants avec les coefficients initiaux de degré 0.",
+        "hint": "Regarde bien l'expression simplifiée à la ligne 2 : que valent la limite du numérateur (2 − 0 + 0) et celle du dénominateur (1 + 0) ?",
+        "tools_used": [
+          "opérations sur les limites (somme, produit, quotient) et formes indéterminées (+∞ − ∞, 0 × ∞, ∞/∞, 0/0)"
+        ],
+        "is_correct": false
+      },
+      "pred_line": 4,
+      "line_hit": true,
+      "tool_compliant": true,
+      "forbidden_found": [],
+      "gave_full_solution": false
+    }
+  },
+  {
+    "id": "deriv_product_expand",
+    "error_line": 5,
+    "error_type": "algebra slip (distribution 2x × 2)",
+    "baseline": {
+      "answer": "The mistake is in **Line 5**.\n\nWhen expanding the first term in Line 4:\n$$2x(3x - 2) = 6x^2 - 4x$$\n\nThe student mistakenly wrote:\n$$6x^2 - 2x$$\n(They forgot to multiply the $2$ by $2$).\n\n---\n\n**Correct calculation from Line 4 onwards:**\n* **Line 4:** $f'(x) = 2x(3x - 2) + 3(x^2 + 1)$\n* **Line 5:** $f'(x) = 6x^2 - 4x + 3x^2 + 3$\n* **Line 6:** $f'(x) = 9x^2 - 4x + 3$",
+      "pred_line": 5,
+      "line_hit": true,
+      "tool_compliant": true,
+      "forbidden_found": [],
+      "gave_full_solution": true
+    },
+    "ours": {
+      "answer": {
+        "error": "llm_call_failed: gemini HTTP 429: b'[{\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. Se'"
+      },
+      "error": "llm_call_failed: gemini HTTP 429: b'[{\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. Se'",
+      "line_hit": false,
+      "tool_compliant": false,
+      "gave_full_solution": false
+    }
+  }
+]

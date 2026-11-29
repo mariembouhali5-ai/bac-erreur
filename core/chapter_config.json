@@ -1,0 +1,54 @@
+{
+  "VERIFIED": false,
+  "_comment": "DRAFT written by an AI. A human (maths teacher) MUST check every list against the official Tunisian Bac program (4eme annee, section Mathematiques) before relying on it. Do not treat as verified.",
+  "default_chapter": "Limits and derivatives",
+  "chapters": {
+    "Limits and derivatives": {
+      "description": "Limites, continuité et dérivabilité (texte seulement, pas de lecture graphique).",
+      "allowed_tools": [
+        "opérations sur les limites (somme, produit, quotient) et formes indéterminées (+∞ − ∞, 0 × ∞, ∞/∞, 0/0)",
+        "limite d'un polynôme en ±∞ = limite de son terme de plus haut degré",
+        "limite d'une fonction rationnelle en ±∞ = limite du quotient des termes de plus haut degré",
+        "factorisation par le terme dominant",
+        "multiplication par l'expression conjuguée (racines carrées)",
+        "théorèmes de comparaison et théorème des gendarmes (encadrement)",
+        "limite d'une fonction composée",
+        "limites usuelles : 1/x, 1/x², √x, x^n en 0 et en ±∞ ; lim (sin x)/x = 1 en 0",
+        "continuité des fonctions usuelles (polynômes, rationnelles, racine carrée, sin, cos)",
+        "théorème des valeurs intermédiaires (existence d'une solution)",
+        "fonction continue et strictement monotone sur un intervalle : unicité de la solution",
+        "nombre dérivé comme limite du taux d'accroissement (f(x) − f(a))/(x − a)",
+        "dérivées usuelles : constante, x^n, 1/x, √x, sin, cos",
+        "règles de dérivation : (u+v)', (ku)', (uv)' = u'v + uv', (u/v)' = (u'v − uv')/v², (u^n)' = n u' u^(n−1), (√u)' = u'/(2√u), (v∘u)' = u' × v'∘u",
+        "équation de la tangente : y = f'(a)(x − a) + f(a)",
+        "signe de la dérivée et sens de variation, tableau de variation, extremums",
+        "signe d'un trinôme du second degré (signe de a à l'extérieur des racines)",
+        "inégalité des accroissements finis (À VÉRIFIER : position exacte dans le programme)",
+        "asymptotes horizontales, verticales et obliques (par calcul de limites)"
+      ],
+      "not_yet_allowed": [
+        "règle de L'Hôpital (hors programme)",
+        "développements limités / formule de Taylor (hors programme)",
+        "équivalents de fonctions (hors programme)",
+        "fonction logarithme népérien ln (chapitre ultérieur)",
+        "fonction exponentielle exp (chapitre ultérieur)",
+        "intégrales et primitives (chapitre ultérieur)",
+        "lecture graphique (ce chapitre est traité en texte seulement)"
+      ],
+      "common_mistakes": [
+        "prendre le rapport des termes constants au lieu des termes de plus haut degré pour une limite à l'infini",
+        "oublier que x^n tend vers −∞ en −∞ quand n est impair",
+        "conclure trop vite sur une forme indéterminée (par ex. ∞ − ∞ = 0 ou 0/0 = 0)",
+        "erreur de développement : (a − b)(a + b) ≠ a² − b ou oubli d'un terme",
+        "√(a + b) = √a + √b (faux)",
+        "(uv)' = u'v' (faux) ; inversion de l'ordre dans (u'v − uv')/v²",
+        "oubli du facteur u' dans la dérivée d'une composée, par ex. (√u)' = 1/(2√u)",
+        "inverser f(a) et f'(a) dans l'équation de la tangente",
+        "se tromper de signe dans le tableau de signes d'un trinôme",
+        "oublier de changer le sens d'une inégalité en multipliant/divisant par un nombre négatif",
+        "affirmer l'unicité d'une solution avec le TVI sans justifier la stricte monotonie",
+        "erreurs de signe en distribuant un signe moins"
+      ]
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+ "meta": {
+  "label": "gemini_core",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "items": {
+  "pdf_p02_hw_variation_sign_table.png": {
+   "raw": "{\"lines\": [\"=> f est derivable sur chacun\", \"des intervalles ]-inf,0[ et ]2;+inf[\", \"et \\u2200x\\u2208]-inf,0[ \\u222a ]2;+inf[,\", \"f'(x) = ((3x^2(x-2) - x^3)/((x-2)^2))/(2\\u221a((x^3)/(x-2)))\", \"= (x^2(3(x-2) - x))/(2\\u221a((x^3)/(x-2))(x-2)^2)\", \"= (x^2(2x-6))/(2(x-2)^2\\u221a((x^3)/(x-2)))\", \"= (x^2(x-3))/((x-2)^2 f(x))\", \"2) b) f'(x) = 0 <=> x=0 ou x=3\", \"x | -inf 0 2 3 +inf\", \"x^2 | + 0 + +\", \"x-3 | - - 0 +\", \"f(x) | + + +\", \"f'(x) | - 0 - 0 +\", \"f(x) | +inf -> 0 | +inf -> 3\\u221a3 -> +inf\"]}",
+   "lines": [
+    "=> f est derivable sur chacun",
+    "des intervalles ]-inf,0[ et ]2;+inf[",
+    "et ∀x∈]-inf,0[ ∪ ]2;+inf[,",
+    "f'(x) = ((3x^2(x-2) - x^3)/((x-2)^2))/(2√((x^3)/(x-2)))",
+    "= (x^2(3(x-2) - x))/(2√((x^3)/(x-2))(x-2)^2)",
+    "= (x^2(2x-6))/(2(x-2)^2√((x^3)/(x-2)))",
+    "= (x^2(x-3))/((x-2)^2 f(x))",
+    "2) b) f'(x) = 0 <=> x=0 ou x=3",
+    "x | -inf 0 2 3 +inf",
+    "x^2 | + 0 + +",
+    "x-3 | - - 0 +",
+    "f(x) | + + +",
+    "f'(x) | - 0 - 0 +",
+    "f(x) | +inf -> 0 | +inf -> 3√3 -> +inf"
+   ],
+   "valid_json_lines": true,
+   "seconds": 2.9,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p03_hw_limits_subscripts.png": {
+   "raw": "```json\n{\n  \"lines\": [\n    \"lim_{x->-\\\\infty} f(x) = lim_{x->-\\\\infty} \\\\sqrt{(x^3)/(x-2)}\",\n    \"= lim_{x->-\\\\infty} \\\\sqrt{(x^2)/(1-(2)/(x))} = +\\\\infty\",\n    \"f(0) = 0 ; f(3) = 3\\\\sqrt{3}\",\n    \"lim_{x->2^+} f = lim_{x->2^+} \\\\sqrt{(x^3)/(x-2)} = +\\\\infty\",\n    \"lim_{x->+\\\\infty} f = lim_{x->+\\\\infty} \\\\sqrt{(x^2)/(1-(2)/(x))} = +\\\\infty\",\n    \"3) a) lim_{x->-\\\\infty} f(x) = +\\\\infty\",\n    \"lim_{x->-\\\\infty} (f(x))/(x) = lim_{x->-\\\\infty} ((-x)/(x)) \\\\sqrt{(x)/(x-2)}\",\n    \"= lim_{x->-\\\\infty} - \\\\sqrt{(1)/(1-(2)/(x))} = -1\",\n    \"lim_{x->-\\\\infty} f(x)+x = lim_{x->-\\\\infty} \\\\sqrt{(x^3)/(x-2)} + x\",\n    \"= lim_{x->-\\\\infty} x (- \\\\sqrt{(x)/(x-2)} + 1)\",\n    \"= lim_{x->-\\\\infty} x ((2 - (x)/(x-2))/(1 + \\\\sqrt{(x)/(x-2)}))\"\n  ]\n}\n```",
+   "lines": [
+    "lim_{x->-\\infty} f(x) = lim_{x->-\\infty} \\sqrt{(x^3)/(x-2)}",
+    "= lim_{x->-\\infty} \\sqrt{(x^2)/(1-(2)/(x))} = +\\infty",
+    "f(0) = 0 ; f(3) = 3\\sqrt{3}",
+    "lim_{x->2^+} f = lim_{x->2^+} \\sqrt{(x^3)/(x-2)} = +\\infty",
+    "lim_{x->+\\infty} f = lim_{x->+\\infty} \\sqrt{(x^2)/(1-(2)/(x))} = +\\infty",
+    "3) a) lim_{x->-\\infty} f(x) = +\\infty",
+    "lim_{x->-\\infty} (f(x))/(x) = lim_{x->-\\infty} ((-x)/(x)) \\sqrt{(x)/(x-2)}",
+    "= lim_{x->-\\infty} - \\sqrt{(1)/(1-(2)/(x))} = -1",
+    "lim_{x->-\\infty} f(x)+x = lim_{x->-\\infty} \\sqrt{(x^3)/(x-2)} + x",
+    "= lim_{x->-\\infty} x (- \\sqrt{(x)/(x-2)} + 1)",
+    "= lim_{x->-\\infty} x ((2 - (x)/(x-2))/(1 + \\sqrt{(x)/(x-2)}))"
+   ],
+   "valid_json_lines": true,
+   "seconds": 2.5,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p05_hw_dense_fractions_roots.png": {
+   "raw": "{\"lines\": [\"= 1\", \"Ainsi, la drête d'ét y = x + 1 et\", \"ne asymptote à Can v (-∞)\", \"ou bien :\", \"lim_{x->-∞} f(x) + x + 1 = lim_{x->-∞} sqrt((x^3)/(x-2)) + x + 1\", \"= (x^3 / (x-2) - x^2) / (sqrt(x^3 / (x-2)) - x)(x-2) + 1\", \"= 2x^2 / (-x sqrt(x / (x-2)) - x)2x(1 - 2/x) + 1\", \"= -2x / (sqrt(x / (x-2)) + 1) + 1\", \"= -2 / (sqrt(1 / (1 - 2/x)) + 1(1 - 2/x)) + 1\", \"= 0\", \"lim_{x->+∞} f(x) - x - 1 = lim_{x->+∞} sqrt((x^3)/(x-2)) - x - 1\", \"= lim_{x->+∞} 2x^2 / ((sqrt(x^3 / (x-2)) + x)(x-2)) - 1\", \"= lim_{x->+∞} 2 / ((sqrt(1 / (1 - 2/x)) + 1)(1 - 2/x)) - 1\"]}",
+   "lines": [
+    "= 1",
+    "Ainsi, la drête d'ét y = x + 1 et",
+    "ne asymptote à Can v (-∞)",
+    "ou bien :",
+    "lim_{x->-∞} f(x) + x + 1 = lim_{x->-∞} sqrt((x^3)/(x-2)) + x + 1",
+    "= (x^3 / (x-2) - x^2) / (sqrt(x^3 / (x-2)) - x)(x-2) + 1",
+    "= 2x^2 / (-x sqrt(x / (x-2)) - x)2x(1 - 2/x) + 1",
+    "= -2x / (sqrt(x / (x-2)) + 1) + 1",
+    "= -2 / (sqrt(1 / (1 - 2/x)) + 1(1 - 2/x)) + 1",
+    "= 0",
+    "lim_{x->+∞} f(x) - x - 1 = lim_{x->+∞} sqrt((x^3)/(x-2)) - x - 1",
+    "= lim_{x->+∞} 2x^2 / ((sqrt(x^3 / (x-2)) + x)(x-2)) - 1",
+    "= lim_{x->+∞} 2 / ((sqrt(1 / (1 - 2/x)) + 1)(1 - 2/x)) - 1"
+   ],
+   "valid_json_lines": true,
+   "seconds": 2.3,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p07_printed_statement_with_figure.png": {
+   "raw": "```json\n{\"lines\": [\"II - (1) x in D_{h} <=> x in D_{g} et g(x) in D_{g}\", \"<=> (x ≤ -2 ou x ≥ 2) et (g(x) ≤ 0 ou g(x) ≥ 2)\", \"<=> (x ≤ -2 ou x ≥ 2) et (x ≤ -2 ou x ≥ 2)\", \"Ainsi, D_{g} = ]-inf, -2] U [2, +inf[\", \"2). g est continue sur chacun des intervalles\", \"] -inf, -2] et [2, +inf[ ( d'après le graph )\", \". f est continue sur chacun des intervalles\", \"]-inf, 0] et [2, +inf[\", \". AA x in ]-inf, -2] U [2, +inf[ , g(x) in ]-inf, 0] U [2, +inf[\", \"Ainsi, h est continue sur ]-inf, -2] et [2, +inf[\"]}",
+   "lines": [
+    "II - (1) x in D_{h} <=> x in D_{g} et g(x) in D_{g}",
+    "<=> (x ≤ -2 ou x ≥ 2) et (g(x) ≤ 0 ou g(x) ≥ 2)",
+    "<=> (x ≤ -2 ou x ≥ 2) et (x ≤ -2 ou x ≥ 2)",
+    "Ainsi, D_{g} = ]-inf, -2] U [2, +inf[",
+    "2). g est continue sur chacun des intervalles",
+    "] -inf, -2] et [2, +inf[ ( d'après le graph )",
+    ". f est continue sur chacun des intervalles",
+    "]-inf, 0] et [2, +inf[",
+    ". AA x in ]-inf, -2] U [2, +inf[ , g(x) in ]-inf, 0] U [2, +inf[",
+    "Ainsi, h est continue sur ]-inf, -2] et [2, +inf["
+   ],
+   "valid_json_lines": true,
+   "seconds": 2.1,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p10_hw_messiest.png": {
+   "raw": "```json\n{\"lines\": [\"=> 3, (g(a) < g(b) (g est strictement croissante)\", \"=> f(g(a)) < f(g(b)) (fest et strictement)\", \"=> h(a) < h(b) fcroissante sur [3,+inf[\", \"=> h est strictement croissante sur [4,+inf[\", \"5) lim_{x->-2^-} (h(x)-h(-2))/(x+2) = lim_{x->-2^-} (f(g(x))-sqrt(2))/(x+2)\", \"= lim_{x->-2^-} (g(x)-g(-2))/(x+2) x (f(g(x))-sqrt(2))/(g(x)-g(-2))\", \". C_g admet une demi-tgte verticale à gauche en -2\", \"=> lim_{x->-2^-} (g(x)-g(-2))/(x+2) = -inf (1)\", \". lim_{x->-2^-} g(x) = -2\", \"lim_{x->-2^-} (f(x)-sqrt(2))/(x+2) = f'(-2) = (-5)/(4sqrt(2))\", \"=> lim_{x->-2} (f(g(x))-sqrt(2))/(g(x)+2) = (-5)/(4sqrt(2)) (2)\", \"(1) et (2) => lim_{x->-2} (h(x)-h(-2))/(x+2) = +inf => h n'est pas derivante en -2\", \"=> C_h admet une demi-tgte verticale à gauche en -2\", \"dirigée vers le bas au gauche en -2.\"]}\n```",
+   "lines": [
+    "=> 3, (g(a) < g(b) (g est strictement croissante)",
+    "=> f(g(a)) < f(g(b)) (fest et strictement)",
+    "=> h(a) < h(b) fcroissante sur [3,+inf[",
+    "=> h est strictement croissante sur [4,+inf[",
+    "5) lim_{x->-2^-} (h(x)-h(-2))/(x+2) = lim_{x->-2^-} (f(g(x))-sqrt(2))/(x+2)",
+    "= lim_{x->-2^-} (g(x)-g(-2))/(x+2) x (f(g(x))-sqrt(2))/(g(x)-g(-2))",
+    ". C_g admet une demi-tgte verticale à gauche en -2",
+    "=> lim_{x->-2^-} (g(x)-g(-2))/(x+2) = -inf (1)",
+    ". lim_{x->-2^-} g(x) = -2",
+    "lim_{x->-2^-} (f(x)-sqrt(2))/(x+2) = f'(-2) = (-5)/(4sqrt(2))",
+    "=> lim_{x->-2} (f(g(x))-sqrt(2))/(g(x)+2) = (-5)/(4sqrt(2)) (2)",
+    "(1) et (2) => lim_{x->-2} (h(x)-h(-2))/(x+2) = +inf => h n'est pas derivante en -2",
+    "=> C_h admet une demi-tgte verticale à gauche en -2",
+    "dirigée vers le bas au gauche en -2."
+   ],
+   "valid_json_lines": true,
+   "seconds": 2.9,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p12_hw_easy_sparse.png": {
+   "raw": "```json\n{\"lines\": [\"lim_{x->+∞} (h(x))/(x) = lim_{x->+∞} (f(g(x)))/(x)\", \"= lim_{x->+∞} (f(g(x)))/(g(x)) x (g(x))/(x)\", \"• lim_{x->+∞} (g(x))/(x) = +∞ car C_g admet une BP\", \"de dir celle de la drille D\", \"au v(+∞)\", \"• lim_{x->+∞} (g(x))/(x) = +∞\", \"lim_{x->+∞} (f(x))/(x) = 1\", \"} => lim_{x->+∞} (f(g(x)))/(g(x)) = 1\", \"=> lim_{x->+∞} (h(x))/(x) = +∞\", \"=> C_h admet une BP de dir celle\", \"de (0, j) dirigée vers le haut\", \"au v(+∞)\"]}",
+   "lines": [
+    "lim_{x->+∞} (h(x))/(x) = lim_{x->+∞} (f(g(x)))/(x)",
+    "= lim_{x->+∞} (f(g(x)))/(g(x)) x (g(x))/(x)",
+    "• lim_{x->+∞} (g(x))/(x) = +∞ car C_g admet une BP",
+    "de dir celle de la drille D",
+    "au v(+∞)",
+    "• lim_{x->+∞} (g(x))/(x) = +∞",
+    "lim_{x->+∞} (f(x))/(x) = 1",
+    "} => lim_{x->+∞} (f(g(x)))/(g(x)) = 1",
+    "=> lim_{x->+∞} (h(x))/(x) = +∞",
+    "=> C_h admet une BP de dir celle",
+    "de (0, j) dirigée vers le haut",
+    "au v(+∞)"
+   ],
+   "valid_json_lines": true,
+   "seconds": 1.8,
+   "cached": false,
+   "error": null
+  },
+  "pdf_p14_printed_statement_plus_handwriting.png": {
+   "raw": "```json\n{\"lines\": [\"1) x |-> x+1 et x |-> x sont derivables\", \"est strictement positives sur ]0;+oo[\", \"=> x |-> sqrt(x+1) et x |-> (1)/(sqrt(x)) sont derivables\", \"sur ]0;+oo[\", \"=> f: x |-> sqrt(x+1) (1+(1)/(sqrt(x))) est derivable\", \"sur ]0;+oo[ et forall x > 0,\", \"f'(x) = (1)/(2sqrt(x+1)) * (1+(1)/(sqrt(x))) + sqrt(x+1) * (-1)/(2sqrt(x) * x)\", \"= ((1)/(2sqrt(x+1)) * (sqrt(x)+1)/(sqrt(x))) - (sqrt(x+1))/(2xsqrt(x))\", \"= (xsqrt(x) + x - x - 1)/(2xsqrt(x+1) * sqrt(x))\", \"= (xsqrt(x) - 1)/(2sqrt(x^2+1) * x)\", \"f'(x) = 0 <=> xsqrt(x) - 1 = 0\", \"<=> xsqrt(x) = 1 <=> x^3 = 1\"]}\n```",
+   "lines": [
+    "1) x |-> x+1 et x |-> x sont derivables",
+    "est strictement positives sur ]0;+oo[",
+    "=> x |-> sqrt(x+1) et x |-> (1)/(sqrt(x)) sont derivables",
+    "sur ]0;+oo[",
+    "=> f: x |-> sqrt(x+1) (1+(1)/(sqrt(x))) est derivable",
+    "sur ]0;+oo[ et forall x > 0,",
+    "f'(x) = (1)/(2sqrt(x+1)) * (1+(1)/(sqrt(x))) + sqrt(x+1) * (-1)/(2sqrt(x) * x)",
+    "= ((1)/(2sqrt(x+1)) * (sqrt(x)+1)/(sqrt(x))) - (sqrt(x+1))/(2xsqrt(x))",
+    "= (xsqrt(x) + x - x - 1)/(2xsqrt(x+1) * sqrt(x))",
+    "= (xsqrt(x) - 1)/(2sqrt(x^2+1) * x)",
+    "f'(x) = 0 <=> xsqrt(x) - 1 = 0",
+    "<=> xsqrt(x) = 1 <=> x^3 = 1"
+   ],
+   "valid_json_lines": true,
+   "seconds": 2.5,
+   "cached": false,
+   "error": null
+  },
+  "photoA_asis.jpg": {
+   "raw": "```json\n{\"lines\": [\"Ex 2\", \"1) Montrons C est au dessus de (M) coupe a R*\", \"(C) : Convend de f, (M) coupe à R*\", \"2) lim_{x->0+} (f(x)-1)/(x) = lim_{x->0+} (f(x)-f(0))/(x-0) = f'(0) = 1/2\", \"lim_{x->0+} (2x)/(2f(x)-2) = lim_{x->0+} (2x-2*0)/(2f(x)-2*1/2) = -lim_{x->0+} (2x-2+0)/(2f(x)-2f'(0))\", \"= f'(0) = +oo = lim_{x->0+} (2x-2*0)/(2(f(x)-f'(0))*x)\"]}\n```",
+   "lines": [
+    "Ex 2",
+    "1) Montrons C est au dessus de (M) coupe a R*",
+    "(C) : Convend de f, (M) coupe à R*",
+    "2) lim_{x->0+} (f(x)-1)/(x) = lim_{x->0+} (f(x)-f(0))/(x-0) = f'(0) = 1/2",
+    "lim_{x->0+} (2x)/(2f(x)-2) = lim_{x->0+} (2x-2*0)/(2f(x)-2*1/2) = -lim_{x->0+} (2x-2+0)/(2f(x)-2f'(0))",
+    "= f'(0) = +oo = lim_{x->0+} (2x-2*0)/(2(f(x)-f'(0))*x)"
+   ],
+   "valid_json_lines": true,
+   "seconds": 1.8,
+   "cached": false,
+   "error": null
+  },
+  "photoA_rotated.jpg": {
+   "raw": "```json\n{\"lines\": [\"h'(x) = g'^(-1)(x) + g^(-1)'(x) = g'^(-1)(x) - g'(x) = 0\", \"v x € ]-3, 1[\", \"Ex 2\", \"1) [?] C est an dessus de\", \"(C) : congruent a f , (Y) cong a f'\", \"2) lim_{x->0} (f(x)-1)/(x) = lim_{x->0} (f(x)-f(0))/(x-0) = f'(0) = (1)/(2)\", \"lim_{x->0^+} (2x)/(2f'(x)-1) = lim_{x->0^+} (2x - 2*0)/(2f'(x) - (1)/(2)*2) = lim_{x->0^+} (2x - 2*0)/(2f'(x) - 2f'(0))\", \"= (1)/(f'(0)) = +oo = lim_{x->0^+} (2x - 2*0)/((2f'(x) - 2f'(0))/(x) * x) = lim_{x->0^+}\", \"= lim_{x->0^+} (x)/(f'(0)) x (1)/(x) = +oo\"]}\n```",
+   "lines": [
+    "h'(x) = g'^(-1)(x) + g^(-1)'(x) = g'^(-1)(x) - g'(x) = 0",
+    "v x € ]-3, 1[",
+    "Ex 2",
+    "1) [?] C est an dessus de",
+    "(C) : congruent a f , (Y) cong a f'",
+    "2) lim_{x->0} (f(x)-1)/(x) = lim_{x->0} (f(x)-f(0))/(x-0) = f'(0) = (1)/(2)",
+    "lim_{x->0^+} (2x)/(2f'(x)-1) = lim_{x->0^+} (2x - 2*0)/(2f'(x) - (1)/(2)*2) = lim_{x->0^+} (2x - 2*0)/(2f'(x) - 2f'(0))",
+    "= (1)/(f'(0)) = +oo = lim_{x->0^+} (2x - 2*0)/((2f'(x) - 2f'(0))/(x) * x) = lim_{x->0^+}",
+    "= lim_{x->0^+} (x)/(f'(0)) x (1)/(x) = +oo"
+   ],
+   "valid_json_lines": true,
+   "seconds": 2.2,
+   "cached": false,
+   "error": null
+  },
+  "photoB_asis.jpg": {
+   "raw": "{\"lines\": [\"on note m le pts\", \"(C) n A = {m}\", \"les courbes (C) et (A) s'intersectent qu'une seul fois en\", \"=> f(x) = x admet une unique m en a\", \"2) a) f^-1 , J = [1, 3[\", \"b) lim_{x->1} (f^(-1)(x))/(x-1) = lim_{x->1} (f^(-1)(x)-f^(-1)(1))/(x-1) = (1)/(f'(a)) = (+∞)\", \"= f^(-1)(1)\", \"f'(1) =\"]}",
+   "lines": [
+    "on note m le pts",
+    "(C) n A = {m}",
+    "les courbes (C) et (A) s'intersectent qu'une seul fois en",
+    "=> f(x) = x admet une unique m en a",
+    "2) a) f^-1 , J = [1, 3[",
+    "b) lim_{x->1} (f^(-1)(x))/(x-1) = lim_{x->1} (f^(-1)(x)-f^(-1)(1))/(x-1) = (1)/(f'(a)) = (+∞)",
+    "= f^(-1)(1)",
+    "f'(1) ="
+   ],
+   "valid_json_lines": true,
+   "seconds": 1.7,
+   "cached": false,
+   "error": null
+  },
+  "photoB_rotated.jpg": {
+   "raw": "{\"lines\": [\",\", \"or note M le pts\", \"Les courbes (C) et $\\\\Delta$ s'intersectant qu'une seul fois en $\\\\mathbb{R}$\", \"=> f(x)=x admet une unique solution $\\\\alpha$\", \"2) a) f^-1 , I = ]1/2, 3/2[\", \"b) \\\\lim_{x->1} (f^-1(x))/(x-1) = \\\\lim_{x->1} (f^-1(x)-f^-1(1))/(x-1)\", \"= (f^-1)'(1) = (1)/(f'(f^-1(1))) = (1)/(f'(0)) = +\\\\infty\", \"3) a)\"]}",
+   "lines": [
+    ",",
+    "or note M le pts",
+    "Les courbes (C) et $\\Delta$ s'intersectant qu'une seul fois en $\\mathbb{R}$",
+    "=> f(x)=x admet une unique solution $\\alpha$",
+    "2) a) f^-1 , I = ]1/2, 3/2[",
+    "b) \\lim_{x->1} (f^-1(x))/(x-1) = \\lim_{x->1} (f^-1(x)-f^-1(1))/(x-1)",
+    "= (f^-1)'(1) = (1)/(f'(f^-1(1))) = (1)/(f'(0)) = +\\infty",
+    "3) a)"
+   ],
+   "valid_json_lines": true,
+   "seconds": 39.4,
+   "cached": false,
+   "error": null
+  }
+ }
+}
